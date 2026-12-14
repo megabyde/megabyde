@@ -40,11 +40,14 @@ sharing what I learn.
 
 ## Essays
 
-[Реальность невозможного](https://megabyde.github.io/megabyde/essays/reality-of-the-impossible.ru.pdf)
+[The Reality of the Impossible](https://megabyde.github.io/megabyde/essays/reality-of-the-impossible.en.pdf)
 
 What can we learn about the physical world by asking what is impossible?
 
-PDF in Russian · [TeX source](essays/reality-of-the-impossible.ru.tex)
+[Реальность невозможного](https://megabyde.github.io/megabyde/essays/reality-of-the-impossible.ru.pdf)
+
+TeX sources · [English](essays/reality-of-the-impossible.en.tex) ·
+[Русский](essays/reality-of-the-impossible.ru.tex)
 
 ## Posts
 
