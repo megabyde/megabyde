@@ -18,6 +18,21 @@ have trained hundreds of engineers.
 I enjoy figuring out how complex systems work, building tools that make engineering easier, and
 sharing what I learn.
 
+I’m also interested in mathematics, theoretical physics, and philosophy of science. What started as
+a question about the complexity of matrix multiplication eventually led me to write
+[The Reality of the Impossible](#essays).
+
+## Essays
+
+[The Reality of the Impossible](https://megabyde.github.io/megabyde/essays/reality-of-the-impossible.en.pdf)
+
+What can we learn about the physical world by asking what is impossible?
+
+[Реальность невозможного](https://megabyde.github.io/megabyde/essays/reality-of-the-impossible.ru.pdf)
+
+TeX sources · [English](essays/reality-of-the-impossible.en.tex) ·
+[Русский](essays/reality-of-the-impossible.ru.tex)
+
 ## Selected projects
 
 - [Keyrill](https://megabyde.github.io/keyrill/) corrects keyboard layout mistakes as you type
@@ -37,17 +52,6 @@ sharing what I learn.
   code in LaTeX output.
 - [math-rus-eng-cheatsheet](https://github.com/megabyde/math-rus-eng-cheatsheet) is a reference for
   Russian speakers writing mathematics in English.
-
-## Essays
-
-[The Reality of the Impossible](https://megabyde.github.io/megabyde/essays/reality-of-the-impossible.en.pdf)
-
-What can we learn about the physical world by asking what is impossible?
-
-[Реальность невозможного](https://megabyde.github.io/megabyde/essays/reality-of-the-impossible.ru.pdf)
-
-TeX sources · [English](essays/reality-of-the-impossible.en.tex) ·
-[Русский](essays/reality-of-the-impossible.ru.tex)
 
 ## Posts
 
