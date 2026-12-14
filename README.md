@@ -20,17 +20,22 @@ sharing what I learn.
 
 ## Selected projects
 
-- [Keyrill](https://github.com/megabyde/keyrill): Local English/Russian keyboard-layout correction
-  with a Rust engine and native macOS input method (alpha).
-- [webinar-transcriber](https://github.com/megabyde/webinar-transcriber): Local-first CLI for
-  turning webinar recordings into transcripts, reports, and diagnostics.
-- [Coding Cuddles](https://github.com/Coding-Cuddles): C++ and Python exercises for practicing clean
-  code, refactoring, and test-driven development.
-- [cpp-boilerplate](https://github.com/megabyde/cpp-boilerplate): C++23 project template with Conan
-  2, CMake presets, sanitizers, coverage, and CI.
-- [pandoc-minted](https://github.com/megabyde/pandoc-minted): Pandoc filter for typesetting code
-  with minted in LaTeX output.
-- [math-rus-eng-cheatsheet](https://github.com/megabyde/math-rus-eng-cheatsheet): A reference for
+- [Keyrill](https://megabyde.github.io/keyrill/) corrects keyboard layout mistakes as you type
+  (`ghbdtn` → `привет`). It runs offline on macOS and Windows (alpha).
+  [Source](https://github.com/megabyde/keyrill)
+- [Order Book](https://github.com/megabyde/order-book) replays Nasdaq TotalView-ITCH 5.0 or CSV
+  feeds and reports each change in the best bid or offer. Written in C++23.
+- [Webinar Transcriber](https://github.com/megabyde/webinar-transcriber) transcribes recordings
+  locally with Whisper and generates HTML reports you can present as slides.
+- [Coding Cuddles](https://github.com/Coding-Cuddles) collects C++ and Python exercises for
+  practicing refactoring and test-driven development.
+- [cpp-boilerplate](https://github.com/megabyde/cpp-boilerplate) is a C++23 project template with
+  Conan 2, CMake presets, sanitizers, coverage, and CI.
+- [bsv-listings](https://github.com/megabyde/bsv-listings) adds Bluespec SystemVerilog support to
+  the LaTeX `listings` package.
+- [pandoc-minted](https://github.com/megabyde/pandoc-minted) lets Pandoc use `minted` to typeset
+  code in LaTeX output.
+- [math-rus-eng-cheatsheet](https://github.com/megabyde/math-rus-eng-cheatsheet) is a reference for
   Russian speakers writing mathematics in English.
 
 ## Essays
