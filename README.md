@@ -35,7 +35,7 @@ sharing what I learn.
 
 ## Essays
 
-[Реальность невозможного](https://github.com/megabyde/megabyde/releases/download/essays/reality-of-the-impossible.ru.pdf)
+[Реальность невозможного](https://megabyde.github.io/megabyde/essays/reality-of-the-impossible.ru.pdf)
 
 What can we learn about the physical world by asking what is impossible?
 

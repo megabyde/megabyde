@@ -50,6 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pages: write
     steps:
       - name: Download PDFs
         uses: actions/download-artifact@v8
@@ -68,3 +69,26 @@ jobs:
           fi
           gh release upload essays build/*.pdf --clobber
           gh release edit essays --notes "PDF builds of the essays in essays/, from $GITHUB_SHA."
+
+      - name: Check out the published site
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: site
+
+      - name: Publish the same PDFs for reading in the browser
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p essays
+          cp ../build/*.pdf essays/
+          git add -- essays/*.pdf
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish essays from $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi
+          # Pushes made with GITHUB_TOKEN do not trigger a Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
