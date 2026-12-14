@@ -33,10 +33,16 @@ sharing what I learn.
 - [math-rus-eng-cheatsheet](https://github.com/megabyde/math-rus-eng-cheatsheet): A reference for
   Russian speakers writing mathematics in English.
 
+## Essays
+
+[Реальность невозможного][essay] (PDF, Russian) · [TeX](essays/reality-of-the-impossible.ru.tex)
+
+What can we learn about the physical world by asking what is impossible?
+
+[essay]: https://github.com/megabyde/megabyde/releases/download/essays/reality-of-the-impossible.ru.pdf
+
 ## Posts
 
 - [Using Multipass on macOS](multipass-macos.md)
 - [Aggregating benchmark metrics with missing results](aggregating-benchmark-metrics.md)
 - [Setting up a GitHub repository](github-repo-setup.md)
-- [Реальность невозможного](https://github.com/megabyde/megabyde/releases/download/essays/reality-of-the-impossible.ru.pdf)
-  (in Russian; [TeX source](essays/reality-of-the-impossible.ru.tex))
