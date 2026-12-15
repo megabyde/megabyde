@@ -1,675 +1,347 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[left=24.5mm,right=24.5mm,top=21mm,bottom=22mm,footskip=12mm]{geometry}
+% !TeX program = xelatex
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=21mm,bottom=23mm,footskip=12mm]{geometry}
 \usepackage{fontspec,polyglossia}
 \setdefaultlanguage[variant=american]{english}
-%
 \setmainfont{NotoSerif}[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
 \setsansfont{NotoSans}[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
-%
-%
-\usepackage{amsmath,amssymb,microtype,array,enumitem}
+\usepackage{amsmath,amssymb,microtype}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage[most]{tcolorbox}
-\usepackage{titlesec,needspace,fancyhdr,placeins,hyperref}
+\usepackage{titlesec,fancyhdr,hyperref}
 \definecolor{ink}{HTML}{1D3037}
 \definecolor{sea}{HTML}{086760}
 \definecolor{paperwash}{HTML}{F1F6F4}
 \definecolor{copper}{HTML}{924B2C}
 \definecolor{muted}{HTML}{425962}
-\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdflang=en-US,pdftitle={The Reality of the Impossible},pdfsubject={What can we learn about the world by asking what is impossible?}}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,filecolor=sea,pdflang=en-US,pdftitle={The Reality of the Impossible},pdfsubject={What can we learn about the actual world by asking which worlds are impossible?}}
 \setlength{\emergencystretch}{1.6em}
 \setlength{\parindent}{1.35em}
-\setlength{\parskip}{2.3pt plus .6pt minus .4pt}
-\linespread{1.045}
+\setlength{\parskip}{3pt plus .5pt minus .4pt}
+\linespread{1.0}
 \raggedbottom
 \interfootnotelinepenalty=10000 \brokenpenalty=10000 \widowpenalty=10000 \clubpenalty=10000
 \titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{}{0pt}{}
-\titlespacing*{\section}{0pt}{17pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{6pt}
 \pagestyle{fancy}\fancyhf{}
 \fancyfoot[L]{\footnotesize\sffamily\color{muted}The Reality of the Impossible}
 \fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \setlength{\headheight}{14pt}
-\newtcolorbox{aside}[1]{enhanced,colback=paperwash,colframe=sea,
- boxrule=0pt,leftrule=1.4pt,arc=0pt,outer arc=0pt,left=9pt,right=9pt,top=5pt,bottom=6pt,
- before skip=9pt,after skip=9pt,title={#1},fonttitle=\small\sffamily\bfseries,
- coltitle=sea,colbacktitle=paperwash,titlerule=0pt,toptitle=7pt,bottomtitle=0pt,
- fontupper=\small,before upper={\setlength{\parskip}{3pt}}}
-\newcommand{\captionline}[1]{\par\smallskip{\raggedright\footnotesize\sffamily\color{muted}#1\par}}
+\renewcommand{\footnoterule}{\kern-3pt\hrule width .21\columnwidth height .35pt\kern2.65pt}
+\makeatletter
+\renewcommand{\@makefntext}[1]{\parindent=1.2em\noindent\hbox to 1.2em{\hss\@makefnmark\kern.24em}#1}
+\makeatother
 \newcommand{\src}[2]{\href{#1}{#2}}
-\newenvironment{reading}{\par\Needspace{4\baselineskip}\smallskip\begingroup\noindent{\small\sffamily\bfseries\color{sea}Further reading}\par\nobreak\footnotesize\color{muted}\raggedright\begin{itemize}[nosep,leftmargin=1.4em,label=--]}{\end{itemize}\endgroup\par}
-\newcommand{\appheading}[2]{%
-  \section{\texorpdfstring{{\small\color{sea}Appendix #1}\\[-1pt]}{Appendix #1. }#2}}
-\begin{document}
-{\fontsize{31}{37}\selectfont\sffamily\bfseries\color{ink}\noindent The Reality of the Impossible\par}
-\vspace{8pt}
-\noindent\textit{Can we learn how the world works by studying not only what exists in it but also what cannot exist in it?}\par
-\smallskip
-{\small\color{muted}\noindent\textbf{\sffamily\color{ink}A note to the reader.} The essay ends on page~\pageref{endessay}. The mathematics, details of the experiments and suggestions for further reading are in \hyperref[matrix]{Appendices A--F}.\par}
 
-Two preprints that appeared in November 2026 prompted these reflections. We were interested in how one goes about establishing that multiplying two matrices takes at least a certain number of arithmetic operations.\footnote{OpenAI. \src{https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md}{The matrix multiplication exponent is nine fourths} and \src{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md}{Euclidean geometry in the asymptotic spectrum of tensors}, preprints dated November 24, 2026. For the proposed lower bound and its connection with Euclidean geometry, see \hyperref[matrix]{Appendix~A}.} Let us go back, though, to two much earlier papers.
-
-Suppose we want to multiply two arbitrary matrices, each with two rows and two columns. By the usual rule, each of the four entries in the resulting matrix is the sum of two products. Eight multiplications and four additions in all. Let us also allow ourselves to multiply a linear combination of entries of one matrix by a linear combination of entries of the other. We might, for instance, multiply the sum of two entries of the first matrix by the difference of two entries of the second. In 1969 the German mathematician Volker Strassen showed that at the expense of some extra additions and subtractions we could get by with seven multiplications. In 1971 Shmuel Winograd proved that we could not get by with six.\footnote{V.~Strassen. \src{https://doi.org/10.1007/BF02165411}{Gaussian elimination is not optimal} (1969). S.~Winograd. \src{https://doi.org/10.1016/0024-3795(71)90009-7}{On multiplication of $2\times2$ matrices} (1971). In a bilinear algorithm we do not count multiplications by constants.}
-
-It would seem that if each of the four entries taken separately requires at least two multiplications, all four must require at least eight. We could, of course, use the same intermediate result more than once. Which one? Write out the eight products and you will find that no two are alike. Strassen proposed computing seven \emph{other} products. To verify Strassen's claim it suffices to check his method of multiplication. Winograd's claim applies, among other things, to methods no one has yet thought of trying.
-
-Suppose we are allowed six multiplications. Which of the four entries will we be unable to compute? Whichever one we name, the reader can quite rightly object that with six multiplications the usual rule will give us that entry and any two of the remaining three. We can compute any three entries specified in advance. We cannot compute all four. To which of the four entries, then, should we attribute the limitation Winograd discovered?
-
-In 1960 the theoretical physicist Eugene Wigner published a paper entitled “The Unreasonable Effectiveness of Mathematics in the Natural Sciences.”\footnote{E.~Wigner. \src{https://doi.org/10.1002/cpa.3160130102}{The Unreasonable Effectiveness of Mathematics in the Natural Sciences} (1960). See the example of the helium atom.} One thing that surprised Wigner was the accuracy with which a mathematical theory could be applied well beyond the range of phenomena it had been developed to describe. What can we learn about the actual world by finding out which things, perfectly possible in isolation, are \emph{impossible in combination}?
-
-\clearpage
-\section{Symmetry and the Laws of Nature}
-
-Suppose for simplicity that the Earth moves in a circle around the Sun. If at some instant we increased its speed by one percent without changing its direction, the year would be about eleven days \emph{longer}. The Earth would move into an elliptical orbit and spend most of its time traveling more slowly than before.\footnote{We consider only the mutual attraction of the Earth and the Sun. If $r$ is the radius of the original orbit, the new semimajor axis is $a=r/(2-1.01^2)$. By Kepler's third law the period increases by a factor of $(a/r)^{3/2}\approx 1.031$.} The same laws tell us how long the Earth takes to go around the Sun and how long it would take if it moved differently.
-
-In 1918 Emmy Noether established a connection between symmetries and conservation laws. Consider a mass attached to a wall by a spring and free to slide without friction on a horizontal surface. We stretch the spring, release the mass and note how long it takes to return to its starting point. We are interested in all sufficiently smooth paths that lead from that point back to itself in the same time. To each such path we assign a number called the \emph{action}. If we vary the actual path slightly, keeping its endpoints fixed, the first-order change in the action vanishes. This is how we obtain the equation of motion.\footnote{See \hyperref[noether]{Appendix~C} on the principle of least action.} And if the mass had stayed where we released it? We can calculate the action for that path too.
-
-In giving the Earth some extra speed we would have obtained another orbit satisfying the same equations of motion. Here, in deriving the equation itself, we have made use of motions that the equation rules out.
-
-If shifting \emph{each} of the motions under consideration by any interval of time leaves the action unchanged, it follows from Noether's first theorem that energy is conserved along the actual path. We need not even know whether Hooke's law holds. It suffices that the potential energy of the spring depend only on its extension. If we vary the stiffness of the spring, then in accounting for the energy of the mass and spring alone we overlook the work we ourselves do in varying the stiffness.
-
-In the early 1930s the Danish physicist Niels Bohr entertained the possibility that energy was not conserved in nuclear beta decay. Even when the nucleus went from one definite state to another, the emitted electrons had different energies. One might suppose that the less energy the electron carries away, the more is left for the nucleus. But when a nucleus at rest decays into two particles, their momenta are equal in magnitude. As this magnitude increases, both kinetic energies increase. With their sum fixed, neither can increase at the expense of the other.
-
-Wolfgang Pauli preferred to reconsider the list of participants in the decay. In a 1929 letter to the Swedish physicist Oskar Klein, Pauli expressed considerable confidence that gamma rays carried off the missing energy. A year later he suggested that along with the electron the nucleus emitted a hitherto unknown particle, subsequently named the neutrino.\footnote{W.~Pauli. \src{https://arxiv.org/pdf/astro-ph/9801320\#page=12}{Letters to O.~Klein and to the participants in the Tübingen meeting}, p.~4. For the search for the missing energy and the detection of the particle, see \hyperref[beta]{Appendix~B}.} Given conservation of energy and momentum, we could conclude from the experiments that the list of participants in the decay was incomplete. It by no means followed that the list of particles known to physics was incomplete.
-
-\clearpage
-\section{Where Is the Obstruction?}
-
-Pauli proposed adding something to the description of an event. What if we already have several descriptions? Three nautical charts give three different longitudes for the same lighthouse. All three charts are correct.
-
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize\sffamily,>=Latex]
-\foreach \y/\a/\b/\name in {1.36/0/8/First,.68/2/6/Second,0/5/3/Third}{
- \node[anchor=east,ink] at (-.3,\y) {\name};
- \draw[muted!45] (0,\y)--(7.65,\y);
- \foreach \j in {0,...,8} \draw[muted!55] (.85*\j,\y-.065)--(.85*\j,\y+.065);
- \draw[sea,very thick] (.85*\a,\y)--(6.8,\y);
- \fill[sea] (.85*\a,\y) circle (2pt);
- \node[above=1pt,text=sea] at (.85*\a,\y) {$0^\circ$};
- \fill[copper] (6.8,\y) circle(2.5pt);
- \node[anchor=west,fill=white,text=copper] at (7.05,\y) {$\b^\circ$};
+% One drawing unit is 1 bp
+\definecolor{bronze}{HTML}{AD591F}
+\definecolor{patina}{HTML}{407E7A}
+\definecolor{clay}{HTML}{EDD3B7}
+\definecolor{mist}{HTML}{BCDCD6}
+\newcommand{\legendfont}{\sffamily\fontsize{10.1}{12.5}\selectfont}
+\newcommand{\smalllegend}{\sffamily\fontsize{9}{11}\selectfont}
+\newenvironment{etching}[1][6pt]{%
+  \par\addvspace{#1}\noindent\hbox to \linewidth\bgroup\hss
+  \begin{tikzpicture}[x=1bp,y=1bp,>=Latex,draw=ink,text=ink,
+     font=\legendfont,line cap=round,line join=round]}
+  {\end{tikzpicture}\hss\egroup\par\addvspace{6pt}}
+% Only the depth of one notch differs between the keys
+\newcommand{\keyoutline}[1]{%
+ (0,0) .. controls (0,12) and (9,21) .. (22,21)
+ -- (33,21) -- (45,12) -- (53,12) -- (53,14) -- (57,14)
+ -- (57,10) -- (66,10) -- (73,3.3) -- (78,3.3)
+ -- (84,9.3) -- (89,9.3) -- (99,#1) -- (107,#1)
+ -- (114,7.2) -- (119,7.2) -- (124,2.2) -- (129,2.2)
+ -- (137,10) -- (141,10) -- (150,1) -- (150,-4) -- (144,-10)
+ -- (57,-10) -- (57,-14) -- (53,-14) -- (53,-12)
+ -- (45,-12) -- (33,-21) -- (22,-21)
+ .. controls (9,-21) and (0,-12) .. (0,0) -- cycle}
+\newcommand{\keyhole}{%
+ (15,9) .. controls (11,9) and (7,5.5) .. (7,0)
+ .. controls (7,-5.5) and (11,-9) .. (15,-9)
+ .. controls (19,-6) and (19,6) .. (15,9) -- cycle}
+\newcommand{\keydetails}{%
+ \draw[line width=.55pt] (22,16.7) -- (31.4,16.7) -- (40.7,9.6) -- (40.7,-9.6)
+   -- (31.4,-16.7) -- (22,-16.7);
+ \draw[line width=.55pt] (53,12)--(53,-12) (57,10)--(57,-10)
+   (145,-3.5)--(63,-3.5) arc[start angle=90,end angle=270,radius=1.65]--(146,-6.8);
+ \foreach \i in {23,26,...,35}{\draw[line width=.56pt] (\i,-8)--(\i,8);}
 }
-\draw[copper,dashed] (6.8,-.12)--(6.8,1.58);
-\node[above,text=copper] at (6.8,1.55) {Lighthouse};
-\draw[muted!35] (8.35,-.2)--(8.35,1.85);
-\node[ink] (one) at (9.15,1.4) {$8^\circ$};
-\node[ink] (two) at (11,1.4) {$6^\circ$};
-\node[ink] (three) at (12.85,1.4) {$3^\circ$};
-\draw[->,sea,thick] (one)-- node[above] {$-2^\circ$} (two);
-\draw[->,sea,thick] (two)-- node[above] {$-3^\circ$} (three);
-\draw[->,copper,thick] (one.south) .. controls (9.15,-.22) and (12.85,-.22) .. node[below] {$-5^\circ$} (three.south);
-\end{tikzpicture}
-\captionline{Each chart has its own prime meridian. Whether we go from the first chart to the third directly or by way of the second, we arrive at the same longitude for the lighthouse, $3^\circ$ east.}
-\end{center}
+\newcommand{\workingkey}[2]{%
+ \fill[#1!56!ink,yshift=-1.4bp] \keyoutline{#2};
+ \shade[top color=#1!20,middle color=#1!6,bottom color=#1!35] \keyoutline{#2};
+ \draw[#1!75!ink,line width=.87pt] \keyoutline{#2};
+ \filldraw[fill=white,draw=#1!70!ink,line width=1pt] \keyhole;
+ \draw[line width=1.2pt,#1!55] (7.6,-1.5) ..controls (8,-6) and (11,-8.3).. (14.8,-8.3);
+ \draw[white,line width=.84pt] (4,6.7).. controls (6,13.8) and (12,19.4).. (22,19.4)--(32.3,19.4);
+ \fill[#1!35] (145,-3.5)--(63,-3.5) arc[start angle=90,end angle=270,radius=1.65]--(146,-6.8)--cycle;
+ \draw[white,line width=.75pt] (63,-7.6)--(143,-7.6);
+ \begin{scope}[draw=#1!88!ink]\keydetails\end{scope}
+ \draw[white,line width=.7pt] (54,12.7)--(54,-12.7);
+}
+\newcommand{\cutaway}{%
+\begin{etching}
+ \foreach \y/\tone/\labelname/\depth in {26/sea/Original/0,-26/bronze/Copy/-.03}{
+   \node[anchor=east,text=\tone,font=\legendfont\bfseries] at (57,\y){\labelname};
+   \begin{scope}[shift={(66,\y)},yscale=.892857]
+    \workingkey{\tone}{\depth}
+    \draw[ink,thin] (103,3) ellipse [x radius=11,y radius=12.32];
+   \end{scope}
+ }
+ \draw[muted,line width=.55pt,dash pattern=on 2pt off 2pt]
+    (169,40) -- (284,47) (169,-34) -- (284,-47);
+ \begin{scope}[shift={(287,0)}]
+  \fill[paperwash] (0,0) circle (47);
+  \begin{scope}
+   \clip (0,0) circle (47);
+   \fill[mist] (-56,47) -- (-15,7) -- (12,7) -- (53,46) -- (53,-53) -- (-56,-53) -- cycle;
+   \fill[clay] (-56,47) -- (-15,-7) -- (12,-7) -- (53,46) -- (53,-53) -- (-56,-53) -- cycle;
+   \foreach \h in {-90,-84,...,60}{\draw[copper!28,thin] (\h,-50)--(\h+40,-10);}
+   \draw[sea,line width=1.5pt] (-56,47)--(-15,7)--(12,7)--(53,46);
+   \draw[bronze,line width=1.5pt] (-56,47)--(-15,-7)--(12,-7)--(53,46);
+  \end{scope}
+  \draw[muted,line width=.68pt] (0,0) circle (47);
+  \draw[line width=.55pt,sea] (1,7)--(75,7);
+  \draw[line width=.55pt,bronze] (1,-7)--(75,-7);
+  \draw[ink,line width=.65pt,-{Latex[length=4bp,width=3bp]}] (66,23)--(66,7);
+  \draw[ink,line width=.65pt,-{Latex[length=4bp,width=3bp]}] (66,-23)--(66,-7);
+  \node[anchor=west,font=\sffamily\fontsize{14}{16}\selectfont\bfseries] at (77,0) {0.01 mm};
+  \node[anchor=west,text=muted,font=\smalllegend,align=left] at (77,-21){Difference\\magnified};
+ \end{scope}
+\end{etching}}
 
-With a common prime meridian all three corrections vanish. Can we always dispense with such corrections by changing the descriptions themselves?
 
-Join the ends of a strip of paper to make a ring. Draw a line down the middle of the strip and color the paper green on one side of the line and brown on the other. To get from the green region to the brown one without lifting the pencil off the paper we have to cross the centerline. Now give one end of the strip half a turn before joining the ends. We have the familiar Möbius strip. Let us try to color it subject to the same condition.
 
-\begin{center}
-\begin{minipage}{.96\linewidth}\centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize\sffamily]
- \def\pt#1#2{({(2.64+(#2)*sin(\twist*((#1)+90)/2))*cos(#1)},{.46*(2.64+(#2)*sin(\twist*((#1)+90)/2))*sin(#1)+.89*(#2)*cos(\twist*((#1)+90)/2)})}
-\foreach \shift/\twist/\title in {0/0/{Ring},7.7/1/{Möbius strip}}{
- \begin{scope}[xshift=\shift cm]
+% Both dimensioned drawings use the same outline
+\newcommand{\twoplans}{%
+\begin{etching}
+ \foreach \offset/\shadecolor/\lengthname/\heightname in
+    {0/sea/{50.8 mm}/{12.7 mm},230/copper/{2 inches}/{0.5 inch}}{
+   \begin{scope}[shift={(\offset,0)}]
+    \foreach \j in {0,1,...,16}{\draw[muted!12,very thin] ({-5+10*\j},-25)--({-5+10*\j},25);}
+    \foreach \j in {-2,-1,...,2}{\draw[muted!13,very thin] (-5,10*\j)--(155,10*\j);}
+    \begin{scope}[draw=ink,yscale=.892857]
+     \filldraw[fill=white,draw=ink,line width=.82pt,even odd rule] \keyoutline{0} \keyhole;
+     \keydetails
+     \draw[muted,thin,dash pattern=on 5pt off 2pt on .7pt off 2pt] (-7,0)--(159,0);
+    \end{scope}
+    \begin{scope}[draw=\shadecolor,text=\shadecolor,>={Latex[length=3pt,width=3pt]}]
+     \draw[thin] (0,4)--(0,37) (150,4)--(150,37)
+        (35,18.75)--(176,18.75) (35,-18.75)--(176,-18.75);
+     \draw[<->,line width=.62pt] (0,33)--node[midway,fill=white,inner xsep=5pt,inner ysep=1pt,font=\legendfont\bfseries]{\lengthname} (150,33);
+     \draw[<->,line width=.62pt] (169,18.75)--(169,-18.75);
+     \node[anchor=west,font=\smalllegend\bfseries] at (172,0){\heightname};
+    \end{scope}
+   \end{scope}
+ }
+\end{etching}}
+
+
+
+% The last sheet shown is the first sheet again
+\newcommand{\joining}{%
+\begin{etching}[4pt]
+\def\pt##1##2{({(2.64+(##2)*sin(\twist*((##1)+90)/2))*cos(##1)},{.46*(2.64+(##2)*sin(\twist*((##1)+90)/2))*sin(##1)+.89*(##2)*cos(\twist*((##1)+90)/2)})}
+ \foreach \yy/\twist/\title/\sub in {26/0/{Ring}/{No twist},-26/1/{Möbius strip}/{Half twist}}{
+  \begin{scope}[shift={(0,\yy)}]
+   \begin{scope}[shift={(37,0)},x=10.7bp,y=10.7bp]
+
  \foreach \k in {0,1,...,119}{
   \pgfmathsetmacro{\a}{\k<60 ? 90-3*\k : 90+3*(\k-60)}
   \pgfmathsetmacro{\b}{\k<60?\a-3:\a+3}
 
   \foreach \r/\tone in {.68/sea,-.68/copper}{
-   \pgfmathtruncatemacro{\tint}{22+15*(1+cos(\a-225))}
+   \pgfmathtruncatemacro{\tint}{26+17*(1+cos(\a-225))}
    \filldraw[fill=\tone!\tint,draw=\tone!\tint,line width=.28pt] \pt{\a}{0}--\pt{\b}{0}--\pt{\b}{\r}--\pt{\a}{\r}--cycle;
    \draw[\tone!80!ink,line width=.55pt] \pt{\a}{\r}--\pt{\b}{\r};
    \draw[ink,line width=.35pt] \pt{\a}{0}--\pt{\b}{0};
   }}
  \draw[ink,densely dashed,thin] \pt{-90}{-.68}--\pt{-90}{.68};
- \node[text=ink,font=\small\bfseries\sffamily] at (0,-2.32){\title};
- \end{scope}}
-\end{tikzpicture}
-\captionline{The dashed line marks the seam. On the ring each half meets its own color. On the Möbius strip the green half continues into the brown one.}
-\end{minipage}
-\end{center}
+   \end{scope}
+   \node[anchor=west,font=\legendfont\bfseries] at (78,6){\title};
+   \node[anchor=west,font=\smalllegend,text=muted] at (78,-7){\sub};
+   \foreach \u/\w/\txt in {167/52/Sheet 1,219/52/Sheet 2,271/52/Sheet 3,364/70/Sheet 1 again}{
+    \begin{scope}[shift={(\u,0)}]
+     \path[draw=muted!47,fill=paperwash!65,line width=.5pt]
+       (0,-19)--(\w,-19)--(\w,13)--(\w-6,19)--(0,19)--cycle;
+     \path[fill=muted!14,draw=muted!47,thin] (\w-6,19)--(\w-6,13)--(\w,13);
+     \fill[white] (0,-10) rectangle (\w,10);
+     \node[font=\smalllegend,inner sep=0pt] at (\w/2,0){\txt};
+     \draw[sea,line width=1.85pt] (0,10)--(\w,10);
+     \draw[copper,line width=1.85pt] (0,-10)--(\w,-10);
+    \end{scope}}
+   \foreach \z in {219,271} \draw[muted!60,densely dashed,line width=.55pt] (\z,8)--(\z,-8);
+   \foreach \h/\tone in {-10/copper,10/sea}{
+    \draw[\tone,line width=1.45pt,-{Latex[length=5.2bp,width=4.5bp]},
+      preaction={draw=white,line width=4pt,-}] (323,\h)
+       ..controls (338,\h) and (349,{\h*(1-2*\twist)})..(363,{\h*(1-2*\twist)});
+    \fill[\tone] (323,\h) circle (2bp);
+    \fill[\tone] (365,\h) circle (2bp);}
+  \end{scope}}
+\end{etching}}
 
-We can solve the coloring problem on any sufficiently small patch of the Möbius strip. We can say considerably more. Wherever we cut the strip crosswise, we can solve the problem on the entire strip once we have cut it. To which particular part of the strip, then, should we attribute the impossibility of coloring it?
-
-Suppose several people colored the strip a section at a time. At the boundary between two sections the colors either agree or trade places. Interchanging the colors on one section affects both its boundaries. If the colors matched at both, we introduce two mismatches. If they matched at neither, we remove two. If they matched at just one, the mismatch moves from one boundary to the other.
-
-If we color the strip before joining the ends, the colors will match everywhere on the ring and there will be one mismatch on the Möbius strip. However we recolor the sections, the number of mismatches will remain even in the first case and odd in the second. We are free to choose the location of the mismatch on the Möbius strip. We cannot get rid of the last one.
-
-Knowing where the colors fail to match, we can tell how the strip was joined.
-
-\begin{center}\begin{minipage}{.96\linewidth}\centering
-\begin{tikzpicture}[x=.81cm,y=.57cm,font=\footnotesize\sffamily,>=Latex]
-\foreach \x/\list/\marks/\captiontext in {0/{0,1,0,0,1}/{1,2,4}/{Three mismatches},6.65/{0,0,0,0,1}/{4}/{One},13.3/{0,0,0,1,1}/{3}/{One}}{
- \begin{scope}[shift={(\x,0)}]
- \foreach \flip [count=\i from 0] in \list {
-  \fill[sea!32] (\i,\flip) rectangle (\i+1,\flip+1);
-  \fill[copper!30] (\i,1-\flip) rectangle (\i+1,2-\flip);
-  \draw[white,semithick] (\i,0)--(\i,2);
-  \node[above,muted] at (\i+.5,2.08) {\pgfmathtruncatemacro{\nn}{\i+1}\nn};
+% Doublets discovered, possible totals, and doublets left to discover
+\newcommand{\howmany}{%
+\begin{etching}[4pt]
+ \node[anchor=west,font=\smalllegend\bfseries,text=muted] at (0,31){Discovered};
+ \node[font=\smalllegend\bfseries,text=muted] at (190,31){How many there could be in all};
+ \node[font=\smalllegend\bfseries,text=muted] at (360,31){How many are left to discover};
+ \draw[muted!35,thin] (0,21)--(436,21) (0,-24)--(436,-24);
+ \draw[muted!28,thin] (99,36)--(99,-18) (274,36)--(274,-18);
+ \foreach \y/\n/\m/\p/\q/\r/\s/\t in {10/12/12/14/16/0/2/4,-12/13/14/16/18/1/3/5}{
+  \node[anchor=west,font=\legendfont\bfseries] at (0,\y){\n~doublets};
+  \foreach \u/\v in {133/\m,173/\p,213/\q,306/\r,346/\s,386/\t}{
+   \ifnum\u>300
+     \node[rounded corners=3bp,fill=mist!50,text=sea,font=\legendfont\bfseries,minimum height=15bp,inner ysep=1.5bp,minimum width=24bp] at (\u,\y){\v};
+   \else
+     \node[font=\legendfont\bfseries] at (\u,\y){\v};
+   \fi}
+  \foreach \u in {248,419} \node at (\u,\y){$\cdots$};
  }
- \draw[muted!65] (0,0) rectangle (5,2);
- \draw[white] (0,1)--(5,1);
- \foreach \j in \marks {\draw[ink,very thick] (\j,-.08)--(\j,2.08);}
- \node[below,text=ink] at (2.5,-.15) {\captiontext};
- \end{scope}
-}
-\foreach \j in {5.22,11.87} \draw[->,muted,thick] (\j,1)--(\j+1.15,1);
-\end{tikzpicture}
-\captionline{The same Möbius strip laid flat for convenience. Recoloring section two removes two mismatches. Recoloring section four moves the remaining one. The ends are joined with a half twist.}
-\end{minipage}\end{center}
+ \node[anchor=west,text=copper,font=\legendfont\bfseries] at (0,-40){If there are 13 in all};
+ \foreach \j in {0,1,...,5}{
+   \begin{scope}[shift={({108+27*\j},-40)}]
+     \filldraw[fill=mist!40,draw=sea!75,line width=.55pt,rounded corners=6.5bp] (0,-6.5) rectangle (23,6.5);
+     \foreach \x in {6.5,16.5}\draw[sea,line width=1.25pt] (\x-2.6,0)--(\x+2.6,0);
+   \end{scope}}
+ \filldraw[draw=copper,fill=clay!60,thin] (280,-40) circle (6.5bp);
+ \draw[copper,line width=1.4pt] (277,-40)--(283,-40);
+ \node[anchor=west,font=\legendfont,text=copper] at (295,-40){One minus sign left over};
+\end{etching}}
 
-Put two lists of mismatches in the same class if we can obtain one from the other by interchanging colors on individual sections. There are just two classes. Indeed, we can move two consecutive mismatches on the list toward one another until they cancel. From any list of even length we can get to the empty list, and from any list of odd length to a single mismatch anywhere we please. We have just carried out a simple computation in cohomology.
-
-We chose a coloring for each section separately. Information about how the colorings agree belongs to the boundaries between sections. Recolor one section and the list of mismatches changes, but the class to which the list belongs stays the same. In this example it is this class that we call a \emph{cohomology class}.\footnote{\hyperref[cohom]{Appendix~D}, p.~\pageref{cohom}, explains what the class consists of and why it suffices to count mismatches modulo two.}
-
-Where the colors fail to match depends on how we colored the strip. Whether we can eliminate all the mismatches depends on how we joined the ends. When can we infer properties of a physical system from what prevents us from reconciling its various descriptions?\footnote{A working name for this line of inquiry is “cohomological structuralism.”}
-
-\section{What Does “the Same” Mean in Physics?}
-
-Suppose we retain the weak interaction with symmetry group $SU(2)$, leave one generation of leptons in our imaginary universe---the electron and its neutrino---and remove the quarks. Before inquiring whether life could arise in such a universe, we might do well to find out whether the universe itself is possible.
-
-The left-handed components of the electron and neutrino fields form a pair called a \emph{doublet}. To specify a longitude we had to choose a prime meridian. To specify the components of a vector we have to choose a basis. Here the vector belongs to an internal space in which we can choose a basis independently at each point of spacetime. If we make the corresponding change in the field through which the particles interact, we obtain another description of the same physical situation. The requirement that the results of experiments be independent of this choice is called \emph{gauge invariance}. Incidentally, let us put a second lighthouse on our charts. Changing the prime meridian changes both longitudes. We would be rather surprised to find that the distance between the lighthouses had changed as well. In the classical equations we can satisfy the requirement of gauge invariance even with a single doublet.
-
-\clearpage
-
-In quantum mechanics, to calculate the probability of a transition from one state to another we need the \emph{amplitude} of the transition. If it can occur in two ways that the experiment cannot distinguish, the rules of quantum mechanics tell us to add the two amplitudes and take the squared modulus of the sum. For simplicity let both amplitudes be real, say $0.3$ and $0.2$. Let us reverse both signs, then go back to the original sum and reverse only the second.
-\[
-   (0.3+0.2)^2=(-0.3-0.2)^2=0.25,\qquad (0.3-0.2)^2=0.01.
-\]
-It is the \emph{relative} sign of the two terms that matters. In Richard Feynman's formulation of quantum mechanics the paths of a particle between two points, which we have already encountered, can play the part of these indistinguishable alternatives. For a field, the counterpart of a path is a specification of the values of the field at every point of spacetime. Each such \emph{configuration} contributes a term to the sum.
-
-To calculate one such term we shall in turn need a sum. For the time being we keep the weak gauge field fixed and add up the contributions of all configurations of the electron and neutrino fields. This sum enters as a factor in the term we are calculating. For the next configuration of the weak gauge field we have to do the summation all over again.\footnote{R.~Feynman, R.~Leighton and M.~Sands. \src{https://www.feynmanlectures.caltech.edu/III_03.html}{The Feynman Lectures on Physics}, Vol.~III, Ch.~3, and \src{https://www.feynmanlectures.caltech.edu/II_19.html}{Vol.~II, Ch.~19}. For the integrals represented here by sums, see \hyperref[sec:witten]{Appendix~E}.}
-
-Suppose now that we have two doublets coupled only through the weak gauge field. For a given field we obtain a sum for each doublet. Since each term of one sum must be paired with each term of the other, we must \emph{multiply} the sums. For two identical doublets the calculation gives us a perfectly definite number, the square of the factor we are interested in. Reversing both signs leaves the product unchanged. With just one doublet, how do we compare the signs of its real factor for two different field configurations?
-
-Vary the field smoothly from one configuration to the other. At each point of the resulting path draw a line across the path. Mark our factor by a point on the line. Its square tells us how far from zero to put the point. On which side? Over a short stretch of the path we once again have a strip. By coloring one half of it green we choose a positive direction (an \emph{orientation}) on all the lines along that stretch at once. Continue the coloring onto the next stretch.
-
-Why not take the factor to be nonnegative everywhere? Suppose that as the field varies smoothly, the square of the factor varies as $t^2$. The functions $t$, $-t$ and $|t|$ all have the same square. But the calculation for a single doublet tells us something else. At a simple zero the factor is differentiable. The function $|t|$ has no derivative at zero. Just where the point passes through zero and can no longer tell us which way is which, the coloring of the strip comes in handy.
-
-Now choose a path at the end of which we recover the original field written in a different basis. The intermediate fields may be physically distinct. Identifying the two descriptions closes the path. In 1982 Edward Witten proved that for a single left-handed doublet there exists a path of this kind along which we return to the original line with the \emph{opposite} orientation.\footnote{E.~Witten. \src{https://doi.org/10.1016/0370-2693(82)90728-6}{An $SU(2)$ Anomaly} (1982). See also \hyperref[sec:witten]{Appendix~E}.} Suppose we have already compared the signs of the factors for two configurations. Go from the first to the second again, this time going around such a loop before setting out. The comparison now gives the opposite result. The relative sign of the two terms is ill-defined.
-
-\begin{center}\begin{minipage}{.96\linewidth}\centering
-\begin{tikzpicture}[>=Latex,x=1cm,y=1cm,font=\small\sffamily]
-\foreach \off/\lab in {0/{One doublet},7.6/{Two doublets}}{
- \begin{scope}[shift={(\off,0)}]
- \node[ink,font=\small\sffamily\bfseries] at (3,1.02) {\lab};
- \node[muted,font=\footnotesize\sffamily] at (.65,.46) {Start};
- \node[muted,font=\footnotesize\sffamily] at (5.35,.46) {After one circuit};
+% Both springs have the same number of turns. Only the pitch changes.
+\newcommand{\coil}[2]{%
+ \draw[muted!62,thin,dash pattern=on 5pt off 2pt on .7pt off 2pt] (-104,0)--(104,0);
+ \begin{scope}[xscale=#1]
+  \foreach \i in {-4,-3,...,3}{
+   \begin{scope}[shift={(20*\i,0)}]
+    \def\backturn{(0,19) .. controls (-7,19) and (1,-19) .. (10,-19)}
+    \draw[draw=ink,line width=6.2pt]\backturn;
+    \draw[draw=#2!67!ink,line width=4.9pt]\backturn;
+    \draw[draw=#2!65,line width=1.4pt]\backturn;
+   \end{scope}
+  }
+  \foreach \i in {-4,-3,...,3}{
+   \begin{scope}[shift={(20*\i,0)}]
+    \def\frontturn{(10,-19) .. controls (19,-19) and (27,19) .. (20,19)}
+    \draw[draw=ink,line width=6.2pt]\frontturn;
+    \draw[draw=#2!78,line width=4.9pt]\frontturn;
+    \draw[draw=#2!24,line width=3pt]\frontturn;
+    \draw[draw=white,line width=1.1pt] (10,-17.8) .. controls (18,-17.8) and (25.4,17.4) .. (20.5,18.3);
+   \end{scope}
+  }
  \end{scope}}
-\foreach \a/\b/\s/\u/\co in {0/-.83/+/-/sea,-.83/0/-/+/copper}{
- \node[fill=\co!10,rounded corners=3pt,text=\co,inner sep=2pt,font=\large] at (.65,\a) {$\s$};
- \node[fill=\co!10,rounded corners=3pt,text=\co,inner sep=2pt,font=\large] at (5.35,\b) {$\u$};
- \draw[white,line width=5pt] (1.05,\a).. controls (2.8,\a) and (3.2,\b).. (4.95,\b);
- \draw[->,\co,very thick] (1.05,\a).. controls (2.8,\a) and (3.2,\b).. (4.95,\b);
-}
-\node[sea] at (8.25,0) {$(+)(+)$};
-\node[sea] at (12.95,0) {$(-)(-)$};
-\node[copper] at (8.25,-.83) {$(+)(-)$};
-\node[copper] at (12.95,-.83) {$(-)(+)$};
-\foreach \y/\co/\word in {0/sea/plus,-.83/copper/minus}{
- \draw[->,\co,very thick] (9.08,\y)--(12.12,\y) node[midway,fill=white,font=\footnotesize\sffamily]{\word};
-}
-\draw[muted!35] (6.8,-1.05)--(6.8,1.12);
-\end{tikzpicture}
-\captionline{Left, the two choices of positive direction trade places on going around Witten's loop. Right, the direction reverses for each doublet, leaving the sign of the product unchanged.}
-\end{minipage}\end{center}
+\newcommand{\springs}{%
+\begin{etching}
+ \coil{1}{sea}
+ \node[font=\legendfont,text=ink] at (0,-35){Uncompressed spring};
+ \begin{scope}[shift={(229,0)}]
+   \coil{.605}{copper}
+   \foreach \sgn in {-1,1}{
+    \draw[muted!60,densely dashed,thin] (\sgn*84,-23)--(\sgn*84,23);
+    \draw[copper,line width=1.2pt,-{Latex[length=6bp,width=5bp]}] (\sgn*94,0)--(\sgn*57,0);}
+   \node[font=\legendfont,text=ink] at (0,-35){The same spring if compressed};
+ \end{scope}
+\end{etching}}
 
-Having agreed to regard two descriptions of the field as descriptions of the same physical situation, we would have to add or subtract the very same term depending on which description we used. We would hardly get as far as asking an experimentalist to find out which probability, $0.25$ or $0.01$, was correct. We have no consistent way of calculating the probability.
 
-With the paper strip matters were considerably simpler. We had given one end a half turn ourselves and had only to work out the consequences. For the doublet one first had to prove that such a “twist” occurs. On the circle obtained by identifying the endpoints of the path, the obstruction to a consistent choice of orientation is given by the same nonzero cohomology class as in the coloring problem for the Möbius strip.
+% Two descriptions of the same field configuration
+\newcommand{\signs}{%
+\begin{etching}
+ \node[anchor=west,font=\smalllegend\bfseries,text=muted] at (0,0) {One doublet};
+ \node[font=\normalsize] at (117,0) {$\textcolor{sea}{a}\;\longrightarrow\;\textcolor{copper}{-a}$};
+ \draw[muted!40] (180,-9)--(180,9);
+ \node[anchor=west,font=\smalllegend\bfseries,text=muted] at (203,0) {Two doublets};
+ \node[font=\normalsize] at (354,0) {$\textcolor{sea}{ab}\;\longrightarrow\;(-a)(-b)=\textcolor{sea}{ab}$};
+\end{etching}}
 
-Add another doublet just like the first. Around any loop the two factors behave alike. Whether both keep their signs or both change signs, the sign of the product stays the same. With a third doublet the difficulty reappears. With a fourth it disappears again.
+\begin{document}
+\fontsize{11.5}{14.8}\selectfont
+{\fontsize{30}{35}\selectfont\sffamily\bfseries\color{ink}\noindent The Reality of the Impossible\par}
+\vspace{10pt}
 
-We know for a fact that the electron and its neutrino can coexist. What is impossible in our imaginary universe is for their doublet to be the \emph{only} one. More generally, in a four-dimensional $SU(2)$ gauge theory, if only left-handed fermion doublets contribute to the anomaly in question, there must be an even number of them.
+\noindent Two papers by OpenAI on matrix multiplication and the geometry of tensors, released in November 2026, prompted these reflections.\footnote{\src{https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md}{The matrix multiplication exponent is nine fourths} and \src{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md}{Euclidean geometry in the asymptotic spectrum of tensors}, November~24, 2026.} Suppose we have compared all the known ways of multiplying two matrices and picked the one that requires the fewest arithmetic operations. Have we thereby proved that it cannot be done with fewer operations? So far all we have found out is that we do not know how to do it.
 
-The Standard Model has twelve such doublets (three lepton doublets and nine quark doublets, one for each of the three colors in each of the three generations of quarks).\footnote{Notice the last row of the \hyperref[doublets]{table in Appendix~E}.} As long as we know of twelve doublets we are entitled to suppose that we know of them all. Discover one more and we lose that right. Indeed, as long as the number of known doublets is even, the number yet to be discovered can be zero, two, four, and so on. Once we discover a thirteenth, only odd numbers remain on the list. Zero drops out. Witten's theorem does not tell us which doublet is missing, or even whether just one is missing. An even number of doublets removes this particular obstruction. It may take more than that to construct a consistent theory.
+We might ask a locksmith much the same question. We asked him to make an exact copy of the key to our apartment. How did we check his work? We went home and opened the door with the copy. That was quite enough for us to pay the locksmith. A week later we lost the original.
 
-In describing the constitution of matter we usually list the particles first and then specify the interactions in which they participate. Here we have gone about it in reverse order. Knowing how the interaction is specified, we find that our proposed list of particles is incomplete. To discover that the list of participants in the decay was incomplete, Pauli had to compare measurements with conservation laws. With thirteen doublets we run into trouble trying to specify unambiguously what it is that we should compare with the measurements.
+Whoever finds the key will be able to get into our apartment. Back we go to the locksmith. Could he alter the lock so that the copy still opens the door and the original does not? We ask him to leave the copy alone. So if he did make an exact copy, we are asking him to teach the lock to tell two identical keys apart.\footnote{We consider only locks whose operation depends on the shape of the key alone. Before each trial we return the lock to the same state.}
 
-\clearpage
+But all we learned by opening the door with the copy was that both keys fit \emph{our} lock. What if the locksmith cut one of the notches a hundredth of a millimeter deeper than on the original? Now all our hopes rest on that hundredth of a millimeter.
+
+\cutaway
+
 \section{Compossibility}
 
-Things that are possible individually need not be possible together. Gottfried Wilhelm Leibniz distinguished the possibility of each of several things from their \emph{compossibility}. He gives the example of games in which one has to fill the squares of a board according to certain rules.\footnote{G.~W.~Leibniz. \src{https://monadica.org/t/064-de-rerum-originatione-radicali-23-november-1697}{De rerum originatione radicali} (1697), §\,9. The particular domino game is our own example. On the Russian term for compossibility, see \src{https://iphras.ru/uplfile/root/biblio/pj/pj_2016_9_3.pdf\#page=12}{Filosofskii zhurnal}, 2016, Vol.~9, No.~3, p.~12.} Suppose we have to cover a board with three dominoes. We can start with either of the two dominoes shown in color and cover the entire board.
+If we want the copy to go on opening the door, all we have to do is leave the lock alone. To prevent the original from opening the door, we can alter the lock so that neither key fits. Each condition is easy to meet on its own. What about both at once? In “On the Ultimate Origination of Things” (1697), the German philosopher and mathematician Gottfried Wilhelm Leibniz calls things that can exist together \emph{compossible}.\footnote{G.\,W. Leibniz, \src{https://monadica.org/t/064-de-rerum-originatione-radicali-23-november-1697}{De rerum originatione radicali}, November~23, 1697, §\,13.}
 
-\begin{center}\begin{minipage}{.96\linewidth}\centering
-\begin{tikzpicture}[x=.96cm,y=.78cm,font=\footnotesize\sffamily]
-\foreach \dx/\mode in {0/1,5.25/2,10.5/3}{
- \begin{scope}[shift={(\dx,0)}]
- \draw[muted!60] (0,0) grid[xstep=.96cm,ystep=.78cm] (3,2);
- \ifnum\mode=1
-   \filldraw[rounded corners=3pt,fill=paperwash,draw=muted] (.06,.06) rectangle (1.94,.94);
-   \filldraw[rounded corners=3pt,fill=paperwash,draw=muted] (2.06,.06) rectangle (2.94,1.94);
- \fi
- \ifnum\mode=2
-   \filldraw[rounded corners=3pt,fill=paperwash,draw=muted] (.06,.06) rectangle (.94,1.94);
-   \filldraw[rounded corners=3pt,fill=paperwash,draw=muted] (1.06,1.06) rectangle (2.94,1.94);
- \fi
- \ifnum\mode=3
-   \foreach \x/\y in {.5/.5,2.5/1.5}{\draw[muted,thick] (\x-.11,\y-.13)--(\x+.11,\y+.13) (\x-.11,\y+.13)--(\x+.11,\y-.13);}
- \fi
- \ifnum\mode=2\else
-   \filldraw[rounded corners=3pt,fill=sea!16,draw=sea,thick] (.06,1.06) rectangle (1.94,1.94);
-   \draw[sea] (1,1.2)--(1,1.8);
-   \fill[sea] (.5,1.5) circle (1.7pt) (1.39,1.37) circle(1.7pt) (1.61,1.63) circle(1.7pt);
- \fi
- \ifnum\mode=1\else
-   \filldraw[rounded corners=3pt,fill=copper!18,draw=copper,thick] (1.06,.06) rectangle (2.94,.94);
-   \draw[copper] (2,.2)--(2,.8);
-   \fill[copper] (1.39,.37) circle(1.7pt) (1.61,.63) circle(1.7pt) (2.39,.37) circle(1.7pt) (2.5,.5) circle(1.7pt) (2.61,.63) circle(1.7pt);
- \fi
- \end{scope}}
-\end{tikzpicture}
-\captionline{Exactly two squares are left for the third domino. They are in opposite corners.}
-\end{minipage}\end{center}
-
-Both dominoes fit on the board. They do not even get in each other's way. They get in the way of the \emph{third}. To cover the board we must move at least one of them. In multiplying our matrices we could substitute the fourth entry for any of the three we computed and still keep within six multiplications. Seven would suffice for all four. But if we have already done six multiplications in the usual way for the first three entries, can we get by with one more? We cannot. To manage with seven we would have to reconsider our choice of the first six products as well.
-
-Which condition would we have to drop in the case of three doublets? In a theory with four doublets any three of them are obviously compossible. What our assumptions rule out is a theory containing \emph{just those three} doublets. We can add a fourth without changing anything about the first three. Which things can \emph{form part of} a whole? Which things can \emph{form} that whole? These turn out to be two different questions.
-
-\section{Is a Physical Theory Unique?}
-
-Wigner compares the physicist's situation to that of a man given a set of keys and asked to open several doors. Having found a key for each door on his first or second try, he begins to wonder whether only one key fits each door.\footnote{E.~Wigner. \src{https://www.maths.ed.ac.uk/~v1ranick/papers/wigner.pdf\#page=1}{The Unreasonable Effectiveness of Mathematics in the Natural Sciences}, pp.~1, 5.} Besides, as F.~Werner pointed out to Wigner in conversation, physicists themselves select the phenomena against which they test their theories. Starting with a different selection, might we develop a theory that accounts for just as many phenomena and has little in common with ours? Even if the phenomena are the same, how do we tell a different theory from a different way of writing down the same theory?
-
-In the same paper Wigner remarks that the use of complex numbers in formulating the laws of quantum mechanics comes close to being a necessity. Sixty-six years later we can attempt to say how close by citing the results of a physical experiment.
-
-Replace each complex number in the description of a quantum system and of the measurements we perform on it by a pair of real numbers. The probabilities of all measurement outcomes stay the same. Do the same for a second system. Will the probabilities still agree when we make a joint measurement on the two systems?
+To show that the two conditions are compossible, the locksmith need only alter the lock as we asked him to. And if he tells us he does not know how? We are entitled to ask him the same question we asked the mathematician. Has no one thought of a way to do it yet, or is there no way at all? If the two keys are identical, no lock, however it is made, will tell them apart.
 
 \clearpage
-In 2021 M.-O.~Renou and his coauthors proposed the following experiment. Two independent sources each emit a pair of entangled photons. Send one photon of each pair to laboratory B for a joint measurement. Measure the polarization of the two remaining photons, one in laboratory A and the other in laboratory C.
+\section{One key or two?}
 
-\begin{center}\begin{minipage}{.94\linewidth}\centering
-\begin{tikzpicture}[>=Latex,font=\small\sffamily]
-\tikzset{station/.style={draw=muted,fill=paperwash,inner xsep=9pt,inner ysep=5pt,rounded corners=2pt},
-emitter/.style={font=\footnotesize\sffamily\bfseries,text=sea}}
-\node[station] (a) at (0,0) {A\quad 3 settings};
-\node[station] (b) at (5,0) {B};
-\node[station] (c) at (10,0) {C\quad 6 settings};
-\node[emitter] (s) at (2.5,.75) {Source 1};
-\node[emitter] (t) at (7.5,.75) {Source 2};
-\foreach \from/\to in {s/a,s/b,t/b,t/c}{\draw[->,sea,thick] (\from.south) -- (\to.north);}
-\foreach \x/\lab in {0/{$+1$ or $-1$},5/{Four outcomes},10/{$+1$ or $-1$}}
-  \node[below,muted,font=\footnotesize\sffamily] at (\x,-.43) {\lab};
-\end{tikzpicture}
-\captionline{The settings in A and C are varied independently. Twelve of the eighteen combinations of settings enter the calculation.}
-\end{minipage}\end{center}
+How do we compare the copy with the key we lost? Suppose the locksmith kept a drawing of the original. Here it is twice, in millimeters and in inches. Our lock may have missed the difference between the two keys. What lock would notice the difference between two ways of drawing \emph{one and the same} key?
 
-For each trial we record $+1$ or $-1$. We take the average for each pair of settings and add up the twelve averages. Let us work out one of them (the full scoring rule is on \hyperref[scoretable]{page~\pageref*{scoretable}}). Set both outer instruments to their first setting. Label the four possible outcomes in B with two binary digits. For outcomes $00$ and $10$ record $+1$ if the two outer readings agree and $-1$ if they disagree. For $01$ and $11$ do the reverse. Suppose a hundred trials give us eighty pluses and twenty minuses. The first term is $(80-20)/100=0.6$.
+\twoplans
 
-Each term is at most one. The sum is therefore at most twelve. Can we get as much as eight? Suppose the state of the two independently prepared pairs is the tensor product of their states over the real numbers. With this additional assumption Renou and his coauthors obtained a numerical upper bound of about $7.66$. In complex quantum theory the sum can reach $6\sqrt2\approx8.49$. In an experiment with photons D.~Wu and his colleagues obtained $7.83\pm0.03$.\footnote{M.-O.~Renou et al. \src{https://doi.org/10.1038/s41586-021-04160-4}{Quantum theory based on real numbers can be experimentally falsified} (2021). D.~Wu et al. \src{https://arxiv.org/abs/2201.04177}{Experimental refutation of real-valued quantum mechanics under strict locality conditions} (2022), Fig.~4.} They did not get eight. To distinguish the models it sufficed to exceed $7.66$ by more than the experimental uncertainty. We assume here that event selection did not bias the statistics.
+Inches are easy to convert to millimeters. Are other differences in notation between sheets of a drawing as easy to reconcile? Let us draw a strip across three sheets of paper, one edge in green, the other in brown. We match the colors where the first sheet meets the second, then where the second meets the third.
 
-Which arithmetic operation on complex numbers did we fail to reproduce with pairs of real numbers? We reproduced them all. But we also had to translate the rule for composing two systems into one. Multiplying a complex number by the imaginary unit rotates the corresponding point in the plane a quarter turn about the origin. In the complex tensor product it makes no difference which factor we multiply by the imaginary unit. The ordinary real tensor product distinguishes a rotation of the first plane from a rotation of the second. If in translating the composition rule we identify these two operations as well, the predictions agree once again.\footnote{On the independence of the sources, see \hyperref[real]{Appendix~F}.}
+Join the ends of the strip and run a finger along the green edge. What color do we come to when we get back to the first sheet?
 
-Had we translated the description of the entire apparatus at once, we would have obtained the original maximum of $6\sqrt2$. By translating the descriptions of its parts separately we contrived to change the physical theory without so much as touching the apparatus.
+\joining
 
-No detector reading can tell us which of two gauge-equivalent descriptions of the field a physicist used in a calculation. Yet in identifying the two descriptions in the doublet problem we obtained a restriction on the particle content of the theory. Under what conditions do experiments warrant our treating the rule of identification itself as a property of the physical world?
+Green on the ring, brown if we gave one end a half twist before joining the ends. Shall we interchange the colors on the first sheet? The mismatch will move to the joint with the second sheet. Recoloring one sheet affects two joints, so the number of mismatches changes by two or stays the same.
+
+We cannot get rid of the last mismatch. We have proved this without trying all the colorings. For matrices, too, a proof must cover even the methods of multiplication that nobody has thought of yet. Looking for proofs of this kind led us to \emph{cohomology}.\footnote{See Roman Mikhailov’s \src{https://www.lektorium.tv/lecture/14245}{Groups and Homotopy Theory}, Lecture~3 (March~1, 2013, in Russian), at 11:21. See also the note accompanying this essay, \href{https://megabyde.github.io/megabyde/essays/choice-of-sign.en.pdf}{Why Can’t We Choose the Sign Once and for All?}} Here the parity of the number of mismatches determines the \emph{cohomology class}.
+
+Even if we did not see the ends being joined, we can tell by counting the mismatches whether there was a half twist. Can we learn anything about the structure of matter this way?
+
+In the theory of the weak interaction, the electron and the electron neutrino form a pair called a \emph{doublet}. Could the universe consist of just this one doublet and the field through which the particles interact?\footnote{The left-handed components of the electron and electron neutrino fields form an $SU(2)$ doublet. We are considering a four-dimensional $SU(2)$ gauge theory.}
+
+For the drawing we chose a unit of length. Here, at each point in spacetime, we choose a coordinate system in an internal space. A change of coordinates gives us a different description of the same field. The probability of any reading on any instrument, even one yet to be invented, must remain the same.
 
 \clearpage
-\section{The Reality of the Impossible}
+\section{What does “in all” mean?}
 
-Let us return to Wigner's set of keys. Suppose two different keys open the same door. We have lost one of them and have therefore asked a locksmith to alter the lock so that the key we still have will open the door as before and the one we lost will not. If the lost key is never found, we shall go on locking and unlocking the door in exactly the same way as we would have done had we never called the locksmith. We paid the locksmith to eliminate one of two possibilities while preserving the other.
+To find the probability of a transition from one state to another, we add up the contributions of the different field configurations and take the squared modulus of the sum. Changing the sign of the sum does not affect the probability. What if we change the sign of just one term? Compare, for instance, $(0.3+0.2)^2=0.25$ and $(0.3-0.2)^2=0.01$.
 
-In Book IX of the \emph{Metaphysics}, Aristotle takes issue with the Megarians, who admitted a capacity only while it was being exercised. On their account, he points out, a builder would lose his skill every time he laid his work aside.\footnote{Aristotle. \src{https://classics.mit.edu/Aristotle/metaphysics.9.ix.html}{Metaphysics}, IX.3.} With the lock things are a little more complicated in one respect. Consider an example the philosopher Barbara Vetter gives in her book \emph{Potentiality}.\footnote{B.~Vetter. \src{https://doi.org/10.1093/acprof:oso/9780198714316.003.0004}{Potentiality: From Dispositions to Modality} (2015), Ch.~4, §\,4.4, pp.~123--124.} A key's capacity to open doors fitted with locks of a certain design is one thing. Its capacity to open \emph{this} door is another. The key would retain the former even if every lock of that design were destroyed. The latter derives from a joint capacity of the key and the door. We have the same dependence in mind when we say of the door that it can be unlocked with this key.
+We know the square of the factor the doublet contributes to each term. Can we choose the signs once and for all so that the factor depends smoothly on the field and does not depend on how we describe it? In his paper “An $SU(2)$ Anomaly” (1982), the American theoretical physicist Edward Witten showed that for a single doublet this is impossible.\footnote{E. Witten, \src{https://doi.org/10.1016/0370-2693(82)90728-6}{An $SU(2)$ Anomaly}, \emph{Physics Letters~B} \textbf{117} (1982), pp.~324--328.} By varying the field we can return to \emph{the very same} physical situation and find that the factor has changed sign. On the strip, too, we started on green and came back on brown. In our sum we can use either description of the field for the first term and leave the second alone. Do we add the first term or subtract it?
 
-In altering the lock the locksmith incidentally changed one of the properties of the lost key.
+Let us add a second doublet. Both factors change sign. Two minus signs give us a plus. A third doublet brings back the minus sign and a fourth cancels it.
 
-It seems to us that both the capacities of things and the constraints on the joint exercise of those capacities belong to the very nature of the things themselves. It is in this sense that we speak of the reality of the impossible.
+\signs
 
-We had no need of this assumption, though, to find out what we paid the locksmith for. A follower of the American philosopher David Lewis might well agree that a property of the lost key had changed and that we had got our money's worth.
+Are three doublets compossible? In a theory with four doublets, any three of them are compossible. But if there were \emph{three in all} in our imaginary universe, the signs would again fail to agree. It is one thing to ask what can \emph{be part of} a whole and quite another to ask what can \emph{make up} that whole.
 
-Indeed, we took a rather curious liberty with the expression “in exactly the same way” when we spoke of locking and unlocking the door. In one case the locksmith came and altered the lock. In the other he never came at all. A complete account of the actual history of the world would have to include all the changes the locksmith made to the mechanism of the lock. On Lewis's account even the laws of nature are determined by which system best describes that entire history.\footnote{D.~Lewis. \src{https://doi.org/10.1093/mind/103.412.473}{Humean Supervenience Debugged} (1994), §\,4. In comparing systems Lewis takes into account simplicity, strength and the fit of the probabilistic predictions to the actual course of events.}
+The Standard Model has twelve such doublets, three lepton doublets and nine quark doublets. Suppose each doublet contributes a minus sign under this change of description and there are no other minus signs. The number of doublets must then be even. Otherwise one minus sign will be left over and the whole term will change sign.\footnote{Three generations of quarks, three colors per generation. See the \src{https://pdg.lbl.gov/2025/reviews/rpp2025-rev-standard-model.pdf}{Particle Data Group review} (2025), §\,10.1. For other factors that change sign, see J. Wang, X.-G. Wen, and E. Witten, \src{https://arxiv.org/abs/1810.00844}{A New $SU(2)$ Anomaly} (2019), Eq.~(2.9). An even number of doublets removes only this obstruction.} Compare the two statements \emph{“A thirteenth doublet has been discovered”} and \emph{“There are thirteen doublets in all.”}
 
-Suppose we describe the constitution of all things and their relations to one another throughout the history of the world without once using “could have,” “necessarily” or the like (or, of course, their equivalents). Could two worlds alike in all these respects differ in what is possible in them? Answering no would not in itself commit us to Lewis's view. If the capacities of things belong to their nature, have we perhaps already included in our description of how things are put together some information about what can be done with them? An experiment with the lost key, should it turn up, will tell us whether the locksmith did as we asked. It will not settle this question.
+\howmany
 
-\clearpage
-\section{What Grounds Possibility?}
+The twelfth doublet could have been the last. The thirteenth could not. In discovering a thirteenth doublet we would also learn that there is at least one more. And if there really are thirteen in all, where did we go wrong?
 
-Let us now reverse the question. How much do we know about the way a thing is put together if we know what can and cannot be done with it?
-
-Take two panels, each with two switches. On the first panel a separate stop holds each lever in the down position. On the second only the left lever has a stop, but the levers are rigidly coupled. Ask for a list of all possible positions of the levers. The answer is the same for both panels. Both levers are down.
-
-\begin{center}\begin{minipage}{.96\linewidth}\centering
-\begin{tikzpicture}[font=\footnotesize\sffamily,x=1cm,y=1cm,>=Latex]
-\foreach \offset/\title in {0/{Uncoupled levers},7.45/{Coupled levers}}{
- \begin{scope}[shift={(\offset,0)}]
- \node[ink,font=\footnotesize\sffamily\bfseries] at (3.1,1.1) {\title};
- \foreach \pos/\st in {0/0,3.9/1}{
-  \begin{scope}[shift={(\pos,0)}]
-   \filldraw[draw=muted!65,fill=paperwash,rounded corners=3pt] (0,-.78) rectangle (2.3,.78);
-   \foreach \x in {.59,1.71}{\draw[muted!33,line cap=round,line width=4.6pt] (\x,-.47)--(\x,.47);}
-   \pgfmathsetmacro{\lefty}{-.44+.88*\st}
-   \pgfmathsetmacro{\righty}{ifthenelse(\offset>0,\lefty,-.44)}
-   \ifnum\st=0 \draw[copper,line width=2.7pt] (.27,-.1)--(.91,-.1);\fi
-   \ifdim\offset pt>0pt
-      \draw[ink,line width=2.5pt] (.59,\lefty)--(1.71,\righty);
-   \else
-      \draw[copper,line width=2.7pt] (1.39,-.1)--(2.03,-.1);
-   \fi
-   \filldraw[sea,draw=white,line width=.6pt] (.59,\lefty) circle (5.4pt) (1.71,\righty) circle (5.4pt);
-  \end{scope}}
- \draw[->,muted,thick] (2.57,0)--(3.63,0);
- \end{scope}}
-\end{tikzpicture}
-\captionline{The short brown bars are stops. With the left stop removed, only the left lever can be raised on the first panel. On the second, both can be raised together.}
-\end{minipage}\end{center}
-
-One bit of information (whether the number of mismatches was even or odd) told us how the strip had been joined. Here we had an exhaustive list of possible lever positions and could not tell one panel from the other. Come to think of it, one bit will suffice here too. Can we raise the right lever if we remove the stop on the \emph{left}?
-
-Forget the drawing for a moment and consider how it occurred to us to remove anything from the panel in the first place. From the list of possible lever positions we could not have learned even of the existence of the stops. In a model intended to give us all possible positions of the levers we could quite justifiably have dispensed with the very notion of a stop. In the language of such a model the question of removing a stop cannot even be posed.
-
-Suppose we are given a panel whose mechanism is hidden from us. Both models of how the panel might work have proved useful in devising the experiment, although at least one of them must be wrong. We remove the left stop and find that the levers can be raised only together. If ours is one of the two panels in the drawing, the left stop held the right lever down as well, since the two levers were coupled.
-
-But when were they coupled?
-
-Let us make a third panel. As on the first, the levers are uncoupled and each has its own stop. As we pull out the left stop, a linkage concealed behind the panel first couples the levers and only then releases them from both stops. When we lower the levers and put the left stop back, the sequence is reversed. However often we repeat the experiment, the lists of possible lever positions, both with the stop in place and with it removed, will be exactly the same as for the second panel.
-
-If we got the third panel, two incorrect models helped us devise the experiment. One of them even gave us a perfectly correct prediction of the outcome.
-
-To think of the experiment we had to suppose that the panel had a stop. To infer from the experiment whether the levers had been coupled we had to suppose, in addition, that removing the stop would not couple them.
-
-\clearpage Pull up on the right lever, this time \emph{before} removing the left stop. Does the \emph{left} lever now press harder against its stop? On the second panel the left stop takes all the additional load. On the third, as on the first, the right stop takes it all. (We take the panels to be rigid and neglect friction in the guides. The two stops on the third panel are mounted independently. The linkage engages only after we have pulled the left stop out a little.)
-
-In the first experiment we cannot tell the third panel from the second. In the second experiment we cannot tell it from the first. Between them the two experiments distinguish all three panels. Notice that in the second experiment neither lever moved.
-
-We can, if we like, continue to take an interest exclusively in positions. Attach to the left stop a gauge with a pointer to measure the force the lever exerts on the stop. Replace the second panel by the third and pull up on the right lever with the same force as before. We have preserved the positions of both levers and changed the position of the pointer.
-
-What exactly do we leave unchanged when we connect \emph{the same} instrument to each of two systems under study? Suppose, for instance, we start our experiment with the mass and spring an hour later. The action along the path shifted in time is the same. And the positions of the hands of the laboratory clock at the start of the experiment? We did not reset the clock.
-
-In the doublet problem, could we change the basis in which we write the field and leave the description of the instrument alone? We can, of course, change the prime meridian and recalculate the longitude of one lighthouse while keeping the old longitude of the other. If we now calculate the distance between the lighthouses we shall generally find that it has changed. We are unlikely to conclude that we have established the dependence of the distance between two lighthouses on the choice of prime meridian.
-
-In identifying two descriptions of the field we assume, in particular, that if we go from one description to the other and change the description of the instrument accordingly, the probabilities of all its readings will stay the same. This assertion also applies to instruments no one has yet thought of building.
-
-Compare two news items. “A thirteenth doublet has been discovered.” “It has been established that there are thirteen doublets in all.” Given our assumptions, including the rule of identification, the first report would prompt us to look for a fourteenth doublet, the second to reconsider at least one of our assumptions. How much evidence the second report would provide against the rule of identification \emph{itself} depends, among other things, on how we know that only doublets contribute to the anomaly.
-
-But how much would we have to know about the world to go from failing to find a fourteenth doublet to asserting that there is none?
-
-\phantomsection
-
-To explain why no one ever opened the door with the lost key, it may suffice to say that the key was never found. To explain why the key could not have opened the door even if it had been found, we shall have to look at the way the key and the lock are made.\label{endessay}
-
-\vspace{9pt}\noindent\textcolor{sea}{\rule{.2\linewidth}{.6pt}}\par\smallskip
-{\footnotesize\color{muted}\noindent Generative AI was used in the literature search and in preparing the text, translation and illustrations.\par}
+So far all we have found out is that our assumptions are incompatible. On what grounds do we attribute this impossibility to the way things themselves are made? Why, for instance, should we be so sure that the two descriptions of the field refer to the same physical situation? Have we mistaken two different keys for two drawings of the same key?
 
 \clearpage
-\fancyfoot[L]{\footnotesize\sffamily\color{muted}The Reality of the Impossible\quad / \quad Appendices}
-\appheading{A}{How Many Multiplications Do We Need?}\label{matrix}
+\section{What did we pay the locksmith for?}
 
-In the usual rule for multiplying two matrices,
-\[
- \begin{pmatrix}a&b\\c&d\end{pmatrix}
- \begin{pmatrix}e&f\\g&h\end{pmatrix}
- =\begin{pmatrix}ae+bg&af+bh\\ce+dg&cf+dh\end{pmatrix}
-\]
-no two of the eight products are alike. Suppose we have already computed every entry except $ae+bg$ in the usual way. Set $c=d=f=h=0$. All six products vanish. Can we obtain $ae+bg$ with one multiplication? If it were the product of a linear form in $a,b$ and a linear form in $e,g$, substituting first $(1,0)$ and then $(0,1)$ for $(a,b)$ would give two proportional expressions. What we get is $e$ and $g$.
+Let us go back to our locksmith. Suppose he has checked the copy against the drawing and found that very hundredth of a millimeter. By his calculations, once he alters the lock, the copy will still open the door and the original will not. Had he made an exact copy, he could do nothing for us now.
 
-\begin{aside}{Strassen's seven multiplications}
-In place of the eight products on the right we compute seven others.
-\[
-\begin{aligned}
- p_1&=(a+d)(e+h),& p_2&=(c+d)e,\\
- p_3&=a(f-h),&p_4&=d(g-e),\\
- p_5&=(a+b)h,&p_6&=(c-a)(e+f),\\
- p_7&=(b-d)(g+h).
-\end{aligned}
-\]
-Expanding the products, we readily verify that the matrix we want is
-\[
- \begin{pmatrix}
- p_1+p_4-p_5+p_7 & p_3+p_5\\
- p_2+p_4&p_1-p_2+p_3+p_6
- \end{pmatrix}.
-\]
-For instance, $p_3$ occurs in both entries of the second column. Adding $p_5$ cancels the term $-ah$.
-\end{aside}
+The locksmith has altered the lock. Once again we open the door with the copy. That was good enough the first time. And this time? We could open the door with the copy before. We paid the locksmith to make it impossible to open the door with the original. No one has found the original. And now, for the first time, we want to know how accurate the drawing was.
 
-Since we have preserved the order of the factors, we can substitute square matrices for numbers. Partitioning each $4\times4$ matrix into four $2\times2$ blocks gives $7\cdot7=49$ multiplications in place of $4^3=64$.
+In her book \emph{Potentiality} (2015), the German philosopher Barbara Vetter distinguishes between a key’s potentiality to open doors with locks of a certain design and its potentiality to open \emph{this particular} door.\footnote{B. Vetter, \src{https://doi.org/10.1093/acprof:oso/9780198714316.003.0004}{Potentiality: From Dispositions to Modality}, §\,4.4, pp.~123--124.} Even if all locks of that design disappeared, the key would retain the potentiality to open them. If the locksmith is right, he has managed to change one of the properties of the lost key without touching it.
 
-Seven multiplications are necessary for $2\times2$ matrices. Does it follow that we need all forty-nine for $4\times4$ matrices? Nothing obliges us to use this partition. Over the rationals \src{https://arxiv.org/abs/2506.13242}{forty-eight suffice}.
+A history of the door that told us only who opened it and when would leave out the work of the locksmith. If we knew the entire history of the world, could we infer the laws of nature from it? In a 1994 paper in \emph{Mind}, the American philosopher David Lewis counted as laws of nature those regularities that follow from the best system for describing that history.\footnote{D. Lewis, \src{https://doi.org/10.1093/mind/103.412.473}{Humean Supervenience Debugged}, §\,4, p.~480. Lewis weighs simplicity, strength, and the fit of the system’s probabilistic predictions to the course of events.} Given the laws of mechanics and the design of the key and the lock, we could, it seems, dispense with the notion of potentiality.
 
-The exponent of matrix multiplication is the infimum of the numbers $\alpha$ for which $O(n^\alpha)$ arithmetic operations over a given field suffice to multiply two $n\times n$ matrices. The equalities are understood as formal identities. The November preprint claims a value of $9/4$ for the exponent.\footnote{OpenAI. \src{https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/intro.tex}{Introduction and statements of the results}. For division-free arithmetic circuits over a field see also the \src{https://github.com/openai/math/blob/main/lean/docs/107.md}{description of the formalization}.}
+Can we describe how something is made without saying anything about what it can do? Suppose no one has ever compressed the spring in the drawing on the left. Where, then, did the drawing on the right come from?
 
-In the companion paper the indices of a tensor are assigned to points in Euclidean space. A numerical measure of the tensor cannot increase under local linear maps and is additive under tensor products. A binary index shared by two points is assigned the distance between them. Under the hypotheses of Theorem~1.1 a single index shared by the three vertices of a triangle is assigned half the perimeter. Three independent indices, one for each pair of vertices, are assigned the full perimeter.\footnote{OpenAI. \src{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex}{Theorem~1.1 and Fig.~1}. The measure is the normalized logarithm of a spectral functional. The triangle formula alone does not yield the exponent $9/4$.}
+\springs
 
-\clearpage
-\appheading{B}{The Neutrino and Conservation of Energy}\label{beta}
+In calling the part a spring we have already said something about what it can do. Let us do without the word. We specify the distance between two particles and, for simplicity, give the force with which they interact as a function of the distance. We already know what force they would exert on each other if they were half as far apart. They may never have come that close. Have we proved that we cannot do without some reference to possibilities? No. We are inclined to think that the limits on which potentialities can be realized together are as much a part of the nature of things as the potentialities themselves. It is in this sense that we speak of \mbox{the reality of the impossible}.
 
-When a bismuth-210 nucleus turns into a polonium-210 nucleus it emits an electron. The electrons leaving a sample have different energies. Conceivably they all leave their respective nuclei with the same energy and some lose more of it on the way out than others. In 1927 Charles Ellis and William Wooster used a calorimeter to measure all the heat released, including the heat released within the sample itself. The average came to about $0.34$~MeV per decay. Yet individual electrons carried about $1$~MeV out of the sample. Had all the electrons started out with at least that much energy, the calorimeter would have received at least $1$~MeV per decay.\footnote{C.~D.~Ellis and W.~A.~Wooster. \src{https://doi.org/10.1098/rspa.1927.0168}{The Average Energy of Disintegration of Radium E} (1927), Fig.~1 and Table~I. Radium~E was the name then used for bismuth-210.}
+To explain why no one ever opened the door with the lost key, it may be enough to say that no one found it. To explain why no one could have opened the door with it, even if someone had found it, we need to know how the key and the lock are made.\label{endessay}
 
-\begin{aside}{Why we might have expected a single spectral line}
-Let $M$ be the mass of the parent nucleus, $m$ and $M'$ the masses of the electron and daughter nucleus, and $c$ the speed of light. In the rest frame of the parent nucleus let $p$ denote the common magnitude of the momenta of the electron and the recoiling nucleus. Then
-\[
- Mc^2=E_e+E',\qquad E_e^2=m^2c^4+p^2c^2,\qquad
- (E')^2=(M')^2c^4+p^2c^2 .
-\]
-Subtracting the second expression for the squared energy from the first and substituting $Mc^2$ for $E_e+E'$, we obtain
-\[
- E_e=\frac{M^2+m^2-(M')^2}{2M}\,c^2 .
-\]
-Here $E_e$ is the total energy of the electron. To obtain its kinetic energy we subtract $mc^2$. A different state of the daughter nucleus corresponds to a different value of $M'$ and hence to a different line.
-\end{aside}
+\par\vspace{6pt}
+{\fontsize{8.8}{11}\selectfont\color{muted}\noindent Generative AI was used in the literature search and in preparing the text, translation, and illustrations.\par}
 
-Pauli himself called the particle to which he proposed assigning the missing energy a neutron. When James Chadwick discovered a neutral particle with a mass close to that of the proton in 1932, the name stuck to Chadwick's particle. Enrico Fermi's circle came up with the playful name \emph{neutrino} (“little neutron”) for Pauli's particle. They replaced the ending \emph{-one} of the Italian \emph{neutrone}, which sounds like an augmentative suffix, with the diminutive \emph{-ino}.\footnote{W.~Pauli. \src{https://arxiv.org/pdf/astro-ph/9801320\#page=12}{Letter of December 4, 1930} (German text, p.~4). J.~Chadwick. \src{https://doi.org/10.1038/129312a0}{Possible Existence of a Neutron} (1932). E.~Amaldi recounts G.~Occhialini's version of the story in his \src{https://doi.org/10.1016/0370-1573(84)90214-X}{1984 review}, note to Ref.~277. See also \src{https://static.sif.it/SIF/resources/public/files/va2023/Lisi1.pdf\#page=6}{E.~Fermi's note on the theory of beta decay}, La Ricerca Scientifica \textbf{4}\,(2), 491 (December 31, 1933).}
-
-Niels Bohr allowed for the possibility that nuclear processes might violate conservation of energy. Writing to Oskar Klein on December 12, 1930, Pauli remarked that he saw no theoretical grounds for supposing that beta decay could violate conservation of energy and momentum while respecting conservation of electric charge. Pauli did not regard his argument as conclusive.\footnote{W.~Pauli. \src{https://arxiv.org/pdf/astro-ph/9801320\#page=13}{Letter to O.~Klein, December 12, 1930}, p.~5. For Bohr's position see F.~Reines. \src{https://www.nobelprize.org/uploads/2018/06/reines-lecture.pdf}{The Neutrino: From Poltergeist to Particle}, Nobel lecture (1995), pp.~203--204.}
-
-\clearpage
-If a particle leaves the nucleus, we can look some distance away from the source for a reaction it induces in another substance.
-
-In the fall of 1955 Clyde Cowan, Frederick Reines and their colleagues first switched on a detector eleven meters from the center of the Savannah River reactor. When a proton absorbs an electron antineutrino, a positron and a neutron are produced. The positron annihilates almost immediately with an electron, whereas the neutron has time to slow down before a cadmium nucleus captures it. Both processes emit gamma rays. In one run about three pairs of pulses per hour remained after subtraction of the background. When the experimenters removed the cadmium from the target, the excess coincidences disappeared.\footnote{C.~L.~Cowan, Jr., F.~Reines, F.~B.~Harrison, H.~W.~Kruse and A.~D.~McGuire. \src{https://doi.org/10.1126/science.124.3212.103}{Detection of the Free Neutrino: A Confirmation} (1956), p.~104. Doubling the cadmium concentration changed the distribution of delays. Removing the cadmium eliminated the reactor signal. For the initial operation of the detector, its distance from the reactor and the cadmium test see also \src{https://www.nobelprize.org/uploads/2018/06/reines-lecture.pdf}{Reines's lecture}, pp.~212--214 and “Neutrino stability and oscillations.”}
-
-In June 1956 Cowan and Reines sent Pauli a telegram announcing the detection of the neutrino and reporting how closely the measured cross section agreed with the calculation.\footnote{For the text and a facsimile of the telegram see \src{https://www.nobelprize.org/uploads/2018/06/reines-lecture.pdf}{Reines's lecture}, Fig.~7. The cross section characterizes the likelihood of interaction with a single target for a given particle flux.}
-
-\begin{reading}
-\item F.~Reines, \src{https://www.nobelprize.org/uploads/2018/06/reines-lecture.pdf}{The Neutrino: From Poltergeist to Particle}, Nobel lecture, 1995 (a firsthand account of the experiment)
-\end{reading}
-
-\appheading{C}{Symmetry as a Relation Between Possibilities}\label{noether}
-
-How much can we say about conservation of energy in an interaction without knowing the law governing the interaction?
-
-A mass attached to a wall by a spring slides without friction on a horizontal surface along the axis of the spring. Specify its position at two instants. For each sufficiently smooth path satisfying these boundary conditions integrate the difference between the kinetic energy of the mass and the potential energy of the spring over time. The result is the \emph{action}. According to the principle of least action the action is stationary along the actual path. To derive the equation of motion it suffices that the first-order change in the action vanish for small variations of the path with fixed endpoints.
-
-Shift both instants forward by an hour, keeping the extension of the spring the same function of time measured from the start of the experiment. If the potential energy depends only on the extension, the action will be unchanged. If we vary the stiffness on a predetermined schedule, it will matter when we start the experiment.\footnote{E.~Noether. \src{https://arxiv.org/abs/physics/0503066}{Invariante Variationsprobleme} (1918), Theorem~I. On varying the path see also R.~Feynman, R.~Leighton and M.~Sands. \src{https://www.feynmanlectures.caltech.edu/II_19.html}{The Feynman Lectures on Physics}, Vol.~II, Ch.~19.}
-
-\begin{aside}{From the action principle to conservation of energy}
-For a body of mass $m$ with coordinate $x$ the Lagrangian is $L(x,\dot x,t)=m\dot x^2/2-V(x,t)$ and the action is $S[x]=\int_{t_1}^{t_2}L\,dt$. Replace $x(t)$ by $x(t)+\varepsilon\eta(t)$, where $\eta(t_1)=\eta(t_2)=0$. After integration by parts the coefficient of $\varepsilon$ is
-\[
- \left.\frac{dS[x+\varepsilon\eta]}{d\varepsilon}\right|_{0}
- =\int_{t_1}^{t_2}\left(\frac{\partial L}{\partial x}
-             -\frac{d}{dt}\frac{\partial L}{\partial\dot x}\right)\eta(t)\,dt .
-\]
-For this to vanish for every $\eta$ satisfying the boundary conditions, the expression in parentheses must itself vanish. With several generalized coordinates $q_i$ this procedure gives the Euler--Lagrange equations
-\[
- \frac{d}{dt}\frac{\partial L}{\partial\dot q_i}=\frac{\partial L}{\partial q_i}.
-\]
-In our case this gives $m\ddot x=-\partial V/\partial x$. Along a solution of the same equation
-\[
- \frac{d}{dt}\underbrace{\left(\dot x\,\frac{\partial L}{\partial\dot x}-L\right)}_{E}
- =\dot x\left(\frac{d}{dt}\frac{\partial L}{\partial\dot x}
-                    -\frac{\partial L}{\partial x}\right)-\frac{\partial L}{\partial t}
- =-\frac{\partial L}{\partial t}.
-\]
-For $L=m\dot x^2/2-V$ the quantity being differentiated is the mechanical energy $E=m\dot x^2/2+V$. If $L$ has no explicit time dependence, $dE/dt=0$.
-\end{aside}
-
-For a spring with $V=k(t)x^2/2$ we obtain $dE/dt=\dot k(t)x^2/2$. In particular, by stiffening a stretched spring we do work that increases its potential energy. Noether's theorem alone cannot tell us whether conservation of energy applies to an individual beta decay.
-
-Finally, let us calculate the action for the motionless mass mentioned in the essay. Take $x(t)=x_0\ne0$, where $x_0$ is the initial extension of the spring and $k>0$ is constant. We obtain
-\[
- S[x]=-\tfrac12 kx_0^2(t_2-t_1),\qquad
- \left.\frac{dS[x+\varepsilon\eta]}{d\varepsilon}\right|_0
- =-kx_0\int_{t_1}^{t_2}\eta(t)\,dt.
-\]
-Shifting the path in time has left the action unchanged. Yet to see that the action is not stationary we need only choose $\eta$ positive inside the interval and zero at the endpoints.
-
-\begin{reading}
-\item R.~Feynman, R.~Leighton and M.~Sands, \src{https://www.feynmanlectures.caltech.edu/II_19.html}{The Principle of Least Action}, The Feynman Lectures on Physics, Vol.~II, Ch.~19 (an introduction to the action principle)
-\item E.~Noether, \src{https://arxiv.org/abs/physics/0503066}{Invariant Variation Problems}, 1918, translated by M.~Tavel (original paper)
-\end{reading}
-
-\clearpage
-\appheading{D}{What Is a Cohomology Class?}\label{cohom}
-
-Divide the center circle of the strip into $n$ arcs. Number them in order around the circle, with the first following the last. On the section of the strip corresponding to each arc, choose which half to color green and which brown. At the boundary between arc $i$ and the next, record zero if the colors match and one if they trade places. Denote the resulting sequence by $a=(a_1,\ldots,a_n)$.
-
-Interchange the colors on some of the arcs. Set $b_i$ equal to one if we interchanged the colors on arc $i$ and zero otherwise. When doing the same thing twice leaves things as they were, it is convenient to work modulo two. In this arithmetic $1+1=0$ and subtraction is the same as addition.
-
-\begin{aside}{What survives a change of coloring?}
-After recoloring, the number at the boundary between two arcs is
-\[
- a_i'=a_i+b_{i+1}-b_i\pmod 2,\qquad b_{n+1}=b_1.
-\]
-The sum $a_1+\ldots+a_n$ is unchanged since each $b_i$ is added once and subtracted once.
-
-Conversely, if two sequences $a$ and $a'$ have equal sums modulo two, we can obtain one from the other. Simply choose $b_1=0$ and set $b_{i+1}=b_i+a_i'-a_i$ successively. Equality of the sums is precisely the condition that we recover $b_1$ on returning to the first arc.
-\end{aside}
-
-We thus have two classes of sequences. Any two sequences in the same class differ by a sequence of differences $(\delta b)_i=b_{i+1}-b_i$ called a \emph{coboundary}. In passing from a sequence to its class we forget just where the colors failed to match and retain precisely what no recoloring can change.
-
-If we associate the arcs with the vertices of a polygon and their boundaries with its edges, we obtain the familiar calculation
-\[
- H^1(S^1;\mathbb Z/2)=C^1/\delta C^0\simeq\mathbb Z/2.
-\]
-Here $C^0$ consists of assignments of numbers to vertices and $C^1$ of assignments of numbers to edges. In this example there are no two-dimensional cells and every $1$-cochain is a cocycle.
-
-Assign to each point of the center circle a line running across the strip. This gives a real line bundle. Choosing a positive direction on each line so that the choice varies continuously with the point on the circle is equivalent to solving the coloring problem. The class we have computed is the \emph{first Stiefel--Whitney class} of this bundle.
-
-\begin{reading}
-\item A.~Hatcher, \src{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf\#page=91}{Vector Bundles and K-Theory}, §\,3.1, Proposition~3.11 (orientability and the first Stiefel--Whitney class)
-\end{reading}
-
-\clearpage
-\appheading{E}{Where Does the Change of Sign Come From?}\label{sec:witten}
-
-In the Euclidean formulation of the theory, integrating over the fermion fields of a single left-handed doublet at a fixed gauge field $A$ gives the Pfaffian $\operatorname{Pf}D_A$ of the skew-symmetric form in the action. Its square is $\det D_A$. In the absence of direct coupling between doublets the fermionic action is a sum of quadratic forms, one per doublet. The exponential of the sum is the product of the exponentials, each with its own integration variables. Thus, in the absence of external sources, the path integral has the schematic form
-\[
-Z=\int {\cal D}A\,e^{-S_{\text{gauge}}[A]}\prod_j\operatorname{Pf}D_{A,j}.
-\]
-The index $j$ labels the doublets. The fermionic variables anticommute. The two-term example of a transition probability illustrates the role of the relative sign. The formula for that probability does not apply to $Z$ itself.
-
-\begin{aside}{How do we know the number of sign changes is odd?}
-Following Witten, consider a field $A$ on the trivial bundle over the four-sphere $S^4$. Suppose $D_A$ has no zero modes. Since $\pi_4(SU(2))=\mathbb Z/2$, the gauge transformations $g:S^4\to SU(2)$ fall into two classes up to continuous deformation. Choose $g$ in the nontrivial class.
-
-Join $A$ to the transformed field $A^g$ by a path $A(t)$ and identify the ends of the cylinder $S^4\times[0,1]$, gluing the fibers by means of $g$. Denote the resulting five-dimensional construction by $Y_g$.
-
-On going around the corresponding loop the fermion measure acquires a factor
-\[
- (-1)^{\operatorname{ind}_2 D_{Y_g}} .
-\]
-Here $\operatorname{ind}_2$ counts the zero modes of the five-dimensional Dirac operator modulo two. Witten's result for a single left-handed doublet and this choice of $g$ is that the index is one modulo two. This does not follow from $\pi_4(SU(2))=\mathbb Z/2$ alone.
-\end{aside}
-
-Choose an orientation of the Pfaffian line. At a simple zero crossing only one block of the skew-symmetric form matters. In a suitable basis
-\[
- B(t)=\begin{pmatrix}0&t\\-t&0\end{pmatrix},\qquad
- \det B(t)=t^2,\qquad \operatorname{Pf} B(t)=t.
-\]
-The other factors are nonzero near the crossing. Taking the nonnegative square root of the determinant for each $t$ would give $|t|$. In doing so we would reverse the orientation for $t<0$. Along a generic path the number of such crossings modulo two equals the index above. This is the value of the first Stiefel--Whitney class of the Pfaffian line evaluated on the loop.\footnote{J.~Wang, X.-G.~Wen and E.~Witten. \src{https://arxiv.org/abs/1810.00844}{A New $SU(2)$ Anomaly}, §§\,2.1--2.3 and 4.1, on the 1982 anomaly. For the Pfaffian as a section of a bundle see E.~Witten, \src{https://arxiv.org/abs/1508.04715}{Fermion Path Integrals and Topological Phases}, §\,3.1, Eqs.~(3.1)--(3.3), and p.~63.}
-
-\clearpage
-\phantomsection\label{doublets}
-\addcontentsline{toc}{subsection}{Which doublets are we counting?}
-\subsection*{\sffamily\color{ink}Which doublets are we counting?}
-“Left-handed” designates one of two types of spinor field. Both transform alike under spatial rotations but differently under boosts between inertial frames. The weak $SU(2)$ group acts on internal components. The electron, muon and tau lepton pair with their respective neutrinos to form three lepton doublets. Each generation of quarks contributes three doublets, one per color.\footnote{The table lists left-handed components of the fields. The letters $u$, $d$, $c$, $s$, $t$ and $b$ denote the up, down, charm, strange, top and bottom quarks, respectively. Primes indicate the linear combinations of the $d$, $s$ and $b$ fields that pair with $u$, $c$ and $t$, respectively, in the weak interaction. See \src{https://pdg.lbl.gov/2025/reviews/rpp2025-rev-standard-model.pdf\#page=1}{Particle Data Group. Electroweak Model and Constraints on New Physics}, §\,10.1.} We continue to assume that there are no other contributions that cancel the Witten anomaly.
-
-\begin{center}
-\begingroup\small
-\renewcommand{\arraystretch}{1.27}
-\setlength{\tabcolsep}{5pt}
-\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}l l l c@{}}
-\textsf{\textbf{Generation}} & \textsf{\textbf{Lepton doublet}} & \textsf{\textbf{Quark doublets}} & \textsf{\textbf{Total}}\\
-\hline
-First & $(\nu_e,e)$ & $(u,d')$, three colors & $4$\\
-Second & $(\nu_\mu,\mu)$ & $(c,s')$, three colors & $4$\\
-Third & $(\nu_\tau,\tau)$ & $(t,b')$, three colors & $4$\\
-\hline
-\multicolumn{3}{l}{Known doublets} & $12$\\
-\multicolumn{3}{l}{\color{sea}\textbf{Doublets yet to be discovered}} & \color{sea}$0,\,2,\,4,\,\ldots$\\
-\end{tabular*}
-\endgroup
-\end{center}
-
-We did not have to discover a single new particle to fill in the last row. If $N$ is the total number of doublets and $n$ the number known, then $N-n\equiv n\pmod 2$ since $N$ is even. The row cannot tell us which number in it to choose.
-
-The qualification about other contributions matters. A doublet has isospin $1/2$. Fermion multiplets of isospin $2r+1/2$ for integers $r\geqslant 1$ contribute to the same anomaly. In particular, one multiplet of isospin $5/2$ counts for as much in this respect as one doublet. If we admit such multiplets we can no longer insist that the number of doublets alone be even.\footnote{J.~Wang, X.-G.~Wen and E.~Witten. \src{https://arxiv.org/abs/1810.00844}{A New $SU(2)$ Anomaly}, §\,2.3, Eq.~(2.9). We are concerned here with the 1982 anomaly.}
-
-\begin{reading}
-\item D.~Tong, \src{https://davidtong.org/teaching/standard-model/}{Lectures on the Standard Model}, sections on anomalies (lecture notes)
-\item H.~Greaves and D.~Wallace, \src{https://arxiv.org/abs/1111.4309}{Empirical Consequences of Symmetries}, British Journal for the Philosophy of Science, 2014
-\end{reading}
-
-\clearpage
-\appheading{F}{Can We Get By with Real Numbers?}\label{real}
-
-Multiplying the complex number $a+ib$ by $i$ takes the pair $(a,b)$ to $(-b,a)$, rotating the plane a quarter turn. Two such multiplications make a half turn, taking $(a,b)$ to $(-a,-b)$.
-
-\begin{center}
-\begin{tikzpicture}[font=\small,>=Latex,x=1cm,y=1cm]
-  \draw[muted!55,thin,->] (-2.55,0) -- (2.65,0) node[below right,text=muted] {$\mathrm{Re}$};
-  \draw[muted!55,thin,->] (0,-2.05) -- (0,2.23) node[above,text=muted] {$\mathrm{Im}$};
-  \coordinate (z) at (1.68,.92);
-  \coordinate (iz) at (-.92,1.68);
-  \coordinate (nz) at (-1.68,-.92);
-  \draw[muted!40,densely dashed] (0,0) circle (1.9154);
-  \draw[muted!50,densely dotted] (1.68,0)--(z)--(0,.92) (-.92,0)--(iz)--(0,1.68);
-  \draw[ink,very thick,->] (0,0)--(z) node[anchor=west] {$z=(a,b)$};
-  \draw[sea,very thick,->] (0,0)--(iz) node[anchor=south east] {$iz=(-b,a)$};
-  \draw[copper,very thick,->] (0,0)--(nz) node[anchor=east] {$i^2z=(-a,-b)$};
-  \draw[sea,thick,->] (30:1.30) arc[start angle=30,end angle=116,radius=1.30];
-  \draw[copper,thick,->] (120:1.30) arc[start angle=120,end angle=206,radius=1.30];
-  \node[text=sea] at (61:.87) {$90^\circ$};
-  \node[text=copper] at (151:.92) {$90^\circ$};
-  \fill[ink] (0,0) circle(1.55pt);
-  \node[anchor=west,align=left] at (3.9,.50) {$z\ \longmapsto\ iz\ \longmapsto\ -z$};
-  \node[anchor=west,align=left,text=muted] at (3.9,-.60) {$\begin{pmatrix}0&-1\\1&0\end{pmatrix}^{\!2}=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$};
-\end{tikzpicture}
-\end{center}
-
-For a single quantum system this substitution reproduces the probabilities of all measurement outcomes. The difficulty arises when we want to make a joint measurement on two independently prepared systems. In quantum mechanics we compose systems by taking their tensor product. The tensor product of two complex lines is a complex line, that is, a real plane. If we first replace each line by a real plane and then take the tensor product over the real numbers, we obtain a four-dimensional space.
-
-\begin{aside}{Two ways of multiplying two lines}
-Let $u$ and $v$ be basis vectors of the two complex lines. Over the reals we obtain a basis $u,iu$ in one plane and $v,iv$ in the other. Their tensor product over $\mathbb R$ has four basis vectors
-\[
- u\otimes v,\quad iu\otimes v,\quad
- u\otimes iv,\quad iu\otimes iv.
-\]
-In the tensor product over $\mathbb C$ we can move the scalar $i$ from one factor to the other. Thus
-\[
- iu\otimes v=u\otimes iv,\qquad iu\otimes iv=-u\otimes v.
-\]
-Two vectors linearly independent over $\mathbb R$ remain. In the first case we had two ways of making a quarter turn. In the second we identified them.
-\end{aside}
-
-The difference in dimension alone does not establish that the physical predictions are distinguishable. A proponent of a real theory is perfectly free to use a space of higher dimension.
-
-\clearpage
-\phantomsection\label{scoretable}\subsection*{\sffamily\color{ink}How the correlations were added up}
-We use the numbering of Renou and his coauthors. The instrument in A has three settings ($x=1,2,3$), the one in C six ($z=1,\ldots,6$). The outcomes $a$ and $c$ take the values $+1$ and $-1$. Label the four outcomes of the joint measurement in B by two bits $b=b_1b_2$. Let $p(a,b,c\mid x,z)$ be the fraction of all triples recorded at settings $x,z$ that have the values $(a,b,c)$. Then
-\[
- S^b_{xz}=\sum_{a,c=\pm1}ac\,p(a,b,c\mid x,z).
-\]
-When the readings agree, $ac=1$. When they disagree, $ac=-1$. The denominator of each fraction counts \emph{all four} outcomes in the middle laboratory.
-
-\begin{aside}{Which signs go with the twelve differences?}
-Write $u=(-1)^{b_2}$ and $v=(-1)^{b_1}$ and temporarily drop the superscript $b$ from $S^b_{xz}$. For each $b$ compute
-\[
-\begin{aligned}
- T_b={}&u(S_{11}+S_{12})+v(S_{21}-S_{22})\\
-       &+u(S_{13}+S_{14})-uv(S_{33}-S_{34})\\
-       &+v(S_{25}+S_{26})-uv(S_{35}-S_{36}).
-\end{aligned}
-\]
-Denote the sum of $T_{00},T_{01},T_{10},T_{11}$ by $T$. For example, at settings $x=z=1$ agreement between the two outer readings counts with a plus sign for $b=00$ and a minus sign for $b=01$.
-\end{aside}
-In the ideal experiment, for each outcome in the middle laboratory all twelve conditional correlations equal $1/\sqrt2$ after the signs are applied. Hence $T=12/\sqrt2=6\sqrt2$. The numerical upper bound for the real model is $7.6605$. We need not know whether the bound is attainable to compare it with experiment.\footnote{M.-O.~Renou et al. \src{https://arxiv.org/pdf/2101.10873\#page=11}{Supplementary material}, Eq.~(E3), and \src{https://arxiv.org/pdf/2101.10873\#page=12}{Theorem~3, Eq.~(E4)}. The two outer laboratories switch places in the \src{https://arxiv.org/pdf/2201.04177\#page=2}{paper by D.~Wu et al.} Two partial Bell-basis measurements were made at the center. Figure~4 gives the result with the statistical counting uncertainty and Fig.~8 the outcome frequencies.}
-
-The bound was computed for a joint state of the two pairs of the form $\rho_{AB_1}\otimes_{\mathbb R}\rho_{B_2C}$. A statistical mixture of such products is also allowed since $T$ is linear in the probabilities. Nothing prevents us from synchronizing the two sources. Whether independence of the preparation procedures implies this particular representation of the state is itself a question worth examining.\footnote{T.~Hoffreumon and M.~P.~Woods. \src{https://arxiv.org/abs/2610.03644}{Clarifications on the Experimental Status of Real Quantum Theory}, preprint (2026).}
-
-To translate the complex tensor product into real terms we may, for example, impose the relation $Ju\otimes v=u\otimes Jv$ for all vectors $u,v$, where $J$ is a quarter turn in each plane. Substituting $Jv$ for $v$ and using $J^2=-I$ gives the second of the two relations on the preceding page as well.\footnote{P.~Barrios Hita et al. \src{https://doi.org/10.1103/4k13-sdjh}{Quantum Mechanics Based on Real Numbers: A Consistent Description} (2026).}
-
-\begin{reading}
-\item M.-O.~Renou et al., \src{https://doi.org/10.1038/s41586-021-04160-4}{Quantum Theory Based on Real Numbers Can Be Experimentally Falsified}, Nature, 2021
-\item P.~Barrios Hita et al., \src{https://doi.org/10.1103/4k13-sdjh}{Quantum Mechanics Based on Real Numbers: A Consistent Description}, Physical Review Letters, 2026
-\end{reading}
 \end{document}
