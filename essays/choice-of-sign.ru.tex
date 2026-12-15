@@ -1,0 +1,102 @@
+% !TeX program = xelatex
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=21mm,bottom=23mm,footskip=12mm]{geometry}
+\usepackage{fontspec,polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{NotoSerif}[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NotoSans}[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\newfontfamily\cyrillicfont{NotoSerif}[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\newfontfamily\cyrillicfontsf{NotoSans}[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\usepackage{amsmath,amssymb,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{titlesec,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{1D3037}
+\definecolor{sea}{HTML}{086760}
+\definecolor{paperwash}{HTML}{F1F6F4}
+\definecolor{copper}{HTML}{924B2C}
+\definecolor{muted}{HTML}{425962}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdflang=ru-RU,pdftitle={Почему нельзя раз и навсегда выбрать знак?},pdfsubject={Математическая заметка к эссе «Реальность невозможного»}}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{3pt plus .5pt minus .4pt}
+\linespread{1.0}
+\raggedbottom
+\interfootnotelinepenalty=10000 \brokenpenalty=10000 \widowpenalty=10000 \clubpenalty=10000
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Реальность невозможного}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\footnoterule}{\kern-3pt\hrule width .21\columnwidth height .35pt\kern2.65pt}
+\makeatletter
+\renewcommand{\@makefntext}[1]{\parindent=1.2em\noindent\hbox to 1.2em{\hss\@makefnmark\kern.24em}#1}
+\makeatother
+\newcommand{\src}[2]{\href{#1}{#2}}
+\begin{document}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}К эссе «Реальность невозможного»}
+\fontsize{11.1}{14}\selectfont
+\section{Почему нельзя раз и навсегда выбрать знак?}
+
+Пусть одно и то же событие может произойти двумя неразличимыми на опыте способами. Сложим обе амплитуды и возьмём квадрат модуля суммы. Посмотрим, что изменится, если сменить знак у обоих слагаемых или только у одного.
+\[
+ (0{,}3+0{,}2)^2=(-0{,}3-0{,}2)^2=0{,}25,\qquad (0{,}3-0{,}2)^2=0{,}01.
+\]
+В задаче о дублете группы $SU(2)$ каждому слагаемому в сумме по конфигурациям поля соответствует множитель, квадрат которого известен. Что мешает всюду брать неотрицательный корень? Для примера положим, что поле меняется с параметром $t$, а квадрат множителя вблизи нуля равен $t^2$. У функций $t$, $-t$ и $|t|$ один и тот же квадрат. Но множитель должен меняться гладко, а у $|t|$ в нуле нет производной. Выбрав слева от нуля $t$, мы и справа обязаны взять $t$.
+
+Пусть средняя линия полоски изображает путь от одной конфигурации поля к другой. Одному краю соответствует выбор $t$, другому~--- $-t$. Проходя через нуль, мы меняем знак, оставаясь на том же краю. Перейдя на другой край, мы получили бы $|t|$ или $-|t|$. А если в конце пути мы получили исходное поле в другой записи? Отождествив обе записи, мы склеили концы полоски. С поворотом или без?
+
+{\centering\noindent
+\begin{tikzpicture}[x=.885cm,y=.714cm,font=\footnotesize\sffamily]
+ \def\pt#1#2{({(2.64+(#2)*sin(\twist*((#1)+90)/2))*cos(#1)},{.46*(2.64+(#2)*sin(\twist*((#1)+90)/2))*sin(#1)+.89*(#2)*cos(\twist*((#1)+90)/2)})}
+\foreach \shift/\twist/\title in {0/0/{Кольцо},7.7/1/{Лист Мёбиуса}}{
+ \begin{scope}[xshift=\shift cm]
+ \foreach \k in {0,1,...,119}{
+  \pgfmathsetmacro{\a}{\k<60 ? 90-3*\k : 90+3*(\k-60)}
+  \pgfmathsetmacro{\b}{\k<60?\a-3:\a+3}
+
+  \foreach \r/\tone in {.68/sea,-.68/copper}{
+   \pgfmathtruncatemacro{\tint}{24+16*(1+cos(\a-225))}
+   \filldraw[fill=\tone!\tint,draw=\tone!\tint,line width=.28pt] \pt{\a}{0}--\pt{\b}{0}--\pt{\b}{\r}--\pt{\a}{\r}--cycle;
+   \draw[\tone!80!ink,line width=.55pt] \pt{\a}{\r}--\pt{\b}{\r};
+   \draw[ink,line width=.35pt] \pt{\a}{0}--\pt{\b}{0};
+  }}
+ \draw[ink,densely dashed,thin] \pt{-90}{-.68}--\pt{-90}{.68};
+ \node[text=ink,font=\small\bfseries\sffamily] at (0,-2.32){\title};
+ \end{scope}}
+\end{tikzpicture}
+\par}
+
+Пройдём вдоль края полоски от пунктира до пунктира. На кольце мы вернёмся в исходную точку, а на листе Мёбиуса попадём на другой конец пунктирной линии. Попробуем исправить раскраску.
+
+{\centering\noindent
+\begin{tikzpicture}[x=.81cm,y=.43cm,font=\footnotesize\sffamily,>=Latex]
+\foreach \x/\list/\marks/\captiontext in {0/{0,1,0,0,1}/{1,2,4}/{Три несовпадения},6.65/{0,0,0,0,1}/{4}/{Одно несовпадение},13.3/{0,0,0,1,1}/{3}/{Одно несовпадение}}{
+ \begin{scope}[shift={(\x,0)}]
+ \foreach \flip [count=\i from 0] in \list {
+  \fill[sea!41] (\i,\flip) rectangle (\i+1,\flip+1);
+  \fill[copper!38] (\i,1-\flip) rectangle (\i+1,2-\flip);
+  \draw[white,semithick] (\i,0)--(\i,2);
+  \node[above,muted] at (\i+.5,2.08) {\pgfmathtruncatemacro{\nn}{\i+1}\nn};
+ }
+ \draw[muted!65] (0,0) rectangle (5,2);
+ \draw[white] (0,1)--(5,1);
+ \foreach \j in \marks {\draw[ink,very thick] (\j,-.08)--(\j,2.08);}
+ \node[below,text=ink] at (2.5,-.15) {\captiontext};
+ \end{scope}
+}
+\foreach \j in {5.22,11.87} \draw[->,muted,thick] (\j,1)--(\j+1.15,1);
+\end{tikzpicture}
+\par}
+
+На рисунке лист Мёбиуса развёрнут в полоску из пяти участков. Её концы нужно совместить, перевернув один из них. Поменяв цвета местами на втором участке, мы устранили два несовпадения. Перекрасив четвёртый, мы передвинули оставшееся. Всякая перекраска затрагивает сразу два стыка, поэтому чётность числа несовпадений сохраняется.
+
+Рассмотрим обе склейки. Отнесём к одному классу списки несовпадений, которые можно получить друг из друга перекраской. Два несовпадения можно сдвинуть навстречу друг другу и устранить. Если их чётное число, мы устраним все, если нечётное~--- останется одно, где пожелаем. Чётность и определяет здесь \emph{класс когомологий}. На кольце он нулевой, на листе Мёбиуса~--- нет.
+
+Конец бумажной полоски мы повернули сами. А откуда берётся поворот в задаче о дублете? В статье \src{https://doi.org/10.1016/0370-2693(82)90728-6}{An $SU(2)$ Anomaly} (1982) американский физик Эдвард Виттен доказал, что для одного дублета найдётся путь с таким поворотом. Поле в конце пути совпадает с исходным с точностью до смены записи, а множитель меняет знак. Для двух дублетов оба множителя меняют знак, а их произведение остаётся прежним.
+
+\end{document}
