@@ -16,42 +16,29 @@ multidisciplinary engineering teams and co-created Clean Code and Technical Writ
 have trained hundreds of engineers.
 
 I enjoy figuring out how complex systems work, building tools that make engineering easier, and
-sharing what I learn.
-
-I’m also interested in mathematics, theoretical physics, and philosophy of science. What started as
-a question about the complexity of matrix multiplication eventually led me to write
-[The Reality of the Impossible](#essays).
+sharing what I learn. I’m also interested in mathematics, theoretical physics, and the philosophy of
+science.
 
 ## Essays
 
-[The Reality of the Impossible](https://megabyde.github.io/megabyde/essays/reality-of-the-impossible.en.pdf)
-
 What can we learn about the physical world by asking what is impossible?
 
-[Реальность невозможного](https://megabyde.github.io/megabyde/essays/reality-of-the-impossible.ru.pdf)
-
-TeX sources · [English](essays/reality-of-the-impossible.en.tex) ·
-[Русский](essays/reality-of-the-impossible.ru.tex)
+- [The Reality of the Impossible](https://megabyde.github.io/megabyde/essays/reality-of-the-impossible.en.pdf)
+- [Реальность невозможного](https://megabyde.github.io/megabyde/essays/reality-of-the-impossible.ru.pdf)
 
 ## Selected projects
 
-- [Keyrill](https://megabyde.github.io/keyrill/) corrects keyboard layout mistakes as you type
+- [Keyrill](https://megabyde.github.io/keyrill/): corrects keyboard layout mistakes as you type
   (`ghbdtn` → `привет`). It runs offline on macOS and Windows (alpha).
   [Source](https://github.com/megabyde/keyrill)
-- [Order Book](https://github.com/megabyde/order-book) replays Nasdaq TotalView-ITCH 5.0 or CSV
+- [Order Book](https://github.com/megabyde/order-book): replays Nasdaq TotalView-ITCH 5.0 or CSV
   feeds and reports each change in the best bid or offer. Written in C++23.
-- [Webinar Transcriber](https://github.com/megabyde/webinar-transcriber) transcribes recordings
+- [Webinar Transcriber](https://github.com/megabyde/webinar-transcriber): transcribes recordings
   locally with Whisper and generates HTML reports you can present as slides.
-- [Coding Cuddles](https://github.com/Coding-Cuddles) collects C++ and Python exercises for
-  practicing refactoring and test-driven development.
-- [cpp-boilerplate](https://github.com/megabyde/cpp-boilerplate) is a C++23 project template with
+- [Coding Cuddles](https://github.com/Coding-Cuddles): C++ and Python exercises for practicing
+  refactoring and test-driven development.
+- [cpp-boilerplate](https://github.com/megabyde/cpp-boilerplate): a C++23 project template with
   Conan 2, CMake presets, sanitizers, coverage, and CI.
-- [bsv-listings](https://github.com/megabyde/bsv-listings) adds Bluespec SystemVerilog support to
-  the LaTeX `listings` package.
-- [pandoc-minted](https://github.com/megabyde/pandoc-minted) lets Pandoc use `minted` to typeset
-  code in LaTeX output.
-- [math-rus-eng-cheatsheet](https://github.com/megabyde/math-rus-eng-cheatsheet) is a reference for
-  Russian speakers writing mathematics in English.
 
 ## Posts
 
